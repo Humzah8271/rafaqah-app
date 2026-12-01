@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafaqah · Umrah companion</title>
+<meta name="description" content="Your companion for Umrah: every step in order, the duas in Arabic and English, and a counter for tawaf and sa’ee. Works without a signal.">
+<meta name="theme-color" content="#1A0D27">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rafaqah">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/rf-manrope-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rf-amiri-normal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip-link" href="#" onclick="event.preventDefault();document.getElementById('view').focus()">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#/" aria-label="Rafaqah home">
+    <svg class="logo-mark" viewBox="0 0 512 512" width="38" height="38" aria-hidden="true" focusable="false"><g fill="none" stroke="#B99A5B" stroke-width="7.585"><rect x="111.04310985675778" y="111.04310985675778" width="289.91378028648444" height="289.91378028648444"/><path d="M256 51L461 256L256 461L51 256Z"/><circle cx="256" cy="256" r="144.95689014324222"/></g><g fill="#F7F2E9"><path d="M1480 0H1098Q971 199 868.5 344.0Q766 489 646 643H501V193Q501 158 512.0 131.5Q523 105 559 91Q577 84 622.0 78.0Q667 72 698 71V0H98V71Q122 73 167.5 78.0Q213 83 231 91Q261 104 274.5 129.0Q288 154 288 193V1219Q288 1254 278.0 1281.0Q268 1308 231 1322Q206 1331 166.0 1338.5Q126 1346 98 1348V1419H753Q843 1419 922.0 1400.5Q1001 1382 1065 1341Q1127 1301 1164.0 1236.5Q1201 1172 1201 1081Q1201 999 1176.0 936.0Q1151 873 1102 827Q1057 784 994.0 752.5Q931 721 855 699Q960 560 1029.5 465.0Q1099 370 1200 234Q1244 174 1279.5 145.5Q1315 117 1350 99Q1376 86 1415.0 79.0Q1454 72 1480 71ZM954 1058Q954 1187 880.0 1262.5Q806 1338 671 1338H501V729H632Q770 729 862.0 817.5Q954 906 954 1058Z" transform="translate(182.4432373046875 325.7) scale(0.098095703125 -0.098095703125)"/></g></svg>
+    <span class="wm"><b>Rafaqah</b><small>Kits &amp; Gifts</small></span>
+  </a>
+  <a class="bar-note" id="barNote" href="#/counter" hidden></a>
+</div></header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="tabs" aria-label="Main">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11"/><rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)"/></svg><span>Home</span></a>
+  <a href="#/steps" data-tab="steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c5 0 3-7 7-7s2-7 7-7"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/></svg><span>Steps</span></a>
+  <a href="#/counter" data-tab="counter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><rect x="10" y="10" width="4" height="4"/><circle cx="12" cy="4" r="1.6" fill="currentColor"/></svg><span>Counter</span></a>
+  <a href="#/duas" data-tab="duas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span>Duas</span></a>
+  <a href="#/more" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg><span>More</span></a>
+</nav>
+
+<div class="sr-only" aria-live="polite" id="announce"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
