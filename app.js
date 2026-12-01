@@ -582,18 +582,13 @@
   const mPage = `<div class="m-page"><div class="m-brand">${appIco}<b>Rafaqah</b></div><p class="m-h">Add Rafaqah<br><em>to your home screen</em></p><span class="m-line"></span><span class="m-line s"></span></div>`;
   const mHome = `<div class="m-home">${Array.from({ length: 11 }, (_, i) => i === 6 ? `<span class="m-app me">${appIco}<small>Rafaqah</small>${tapDot}</span>` : `<span class="m-app"><i style="--h:${(i * 47) % 360}"></i><small></small></span>`).join('')}</div>`;
   const GUIDE = {
+    /* iPhone: real screenshots from Humzah's iPhone (iOS 26 Safari, 1 Dec 2026), private parts blurred, taps ringed in gold. */
     ios: [
-      ['Tap <b>⋯</b> at the bottom of Safari, then tap <b>Share</b>. <small>Older iPhone? Tap the Share button straight away.</small>',
-        `${mPage}<div class="m-sbar"><span>‹</span><span class="m-url">app.rafaqah.com</span><span class="m-hit">⋯${tapDot}</span></div>`],
-      ['Scroll down and tap <b>Add to Home Screen</b>.',
-        `${mPage}<div class="m-sheet"><div class="m-sh-top">${appIco}<span><b>Rafaqah</b><small>app.rafaqah.com</small></span></div>
-          <div class="m-row">Copy</div><div class="m-row">Add to Favourites</div><div class="m-row">Add Bookmark</div>
-          <div class="m-row m-hit">Add to Home Screen <span class="m-plus">⊞</span>${tapDot}</div><div class="m-row">Find on Page</div></div>`],
-      ['Leave <b>Open as Web App</b> on, then tap <b>Add</b>.',
-        `<div class="m-dialog"><div class="m-nav"><span>Cancel</span><b>Add to Home Screen</b><span class="m-hit m-blue">Add${tapDot}</span></div>
-          <div class="m-card">${appIco}<span><b>Rafaqah</b><small>app.rafaqah.com</small></span></div>
-          <div class="m-card m-toggle"><span>Open as Web App</span><i class="m-sw"></i></div></div>`],
-      ['Done. Open <b>Rafaqah</b> from your Home Screen, like any app.', mHome]
+      ['Tap <b>⋯</b> at the bottom right of Safari, then tap <b>Share</b>. <small>Older iPhone? Tap the Share button at the bottom instead.</small>', 'guide/ios-1.webp'],
+      ['Tap <b>View More</b>.', 'guide/ios-2.webp'],
+      ['Tap <b>Add to Home Screen</b>.', 'guide/ios-3.webp'],
+      ['Leave <b>Open as Web App</b> on, then tap <b>Add</b>.', 'guide/ios-4.webp'],
+      ['Done. Rafaqah is on your Home Screen. Tap it to open, like any app.', 'guide/ios-5.webp']
     ],
     android: [
       ['Tap the gold <b>Add to home screen</b> button. <small>No button? Tap <b>⋮</b> at the top right, then <b>Install app</b>.</small>',
@@ -605,7 +600,8 @@
     ]
   };
   const guide = os => `<ol class="shots">${GUIDE[os].map(([cap, screen], i) => `<li class="shot rv"><p class="shot-cap"><span class="n">${i + 1}</span><span>${cap}</span></p>
-      <div class="mock mock--${os}"><div class="m-screen">${screen}</div></div></li>`).join('')}</ol>`;
+      ${/\.webp$/.test(screen) ? `<div class="mock mock--real"><img class="m-real" src="${screen}" alt="" width="600" height="1298" loading="lazy" decoding="async"></div>`
+        : `<div class="mock mock--${os}"><div class="m-screen">${screen}</div></div>`}</li>`).join('')}</ol>`;
   function install() {
     if (standalone || justInstalled) return `${hero('welcome', 'short')}<section class="intro"><p class="kicker">Free app</p><h1>Rafaqah is on<em>your home screen</em></h1></section>
       <div class="page inst"><div class="inst-done"><span class="inst-tick">${ICON.tick}</span><p>Open it from your home screen any time. It works with no signal.</p>
@@ -615,7 +611,7 @@
     const desk = !isIOS && !isAndroid ? `<div class="inst-desk"><img class="inst-qr" src="promo/app-qr.svg" alt="QR code for app.rafaqah.com" width="160" height="160"><p>On a computer? Scan this with your phone’s camera first.</p></div>` : '';
     return `${hero('welcome', 'short')}
       <section class="intro"><p class="kicker">Free app</p><h1>Add Rafaqah<em>to your home screen</em></h1>
-        <p class="lede">${os === 'ios' ? '3 quick taps' : '2 quick taps'}. Then it opens like any app, even with no signal.</p></section>
+        <p class="lede">A few quick taps. Then it opens like any app, even with no signal.</p></section>
       <div class="page inst">${desk}
         <div class="seg-ctl inst-os" role="group" aria-label="Phone">${[['ios', 'iPhone'], ['android', 'Android']].map(([k, l]) => `<button data-inst-os="${k}" aria-pressed="${os === k}">${l}</button>`).join('')}</div>
         ${one}${guide(os)}
