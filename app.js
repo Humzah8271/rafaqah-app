@@ -398,7 +398,7 @@
       <p class="gh">On your phone</p><div class="group"><div class="body">${install}${offline}</div></div>
       <p class="gh">Also in the app</p><div class="group"><a class="item" href="#/packing">The packing list</a><a class="item" href="#/mistakes">Mistakes to avoid</a><a class="item" href="#/duas">All the duas</a></div>
       ${orn()}
-      <section class="about rv"><div class="in">${star('orn-top')}<h3>About Rafaqah</h3>
+      <section class="about rv"><div class="in"><div class="about-brand"><span class="medal">${logo(50)}</span><span class="wm">Rafaqah<small>Kits &amp; Gifts</small></span></div><h3>About Rafaqah</h3>
         <p>Rafaqah means companionship. This app is a friend for the journey: the steps in order, what to say, and a counter for the day itself.</p>
         <p>Umrah kits, planners and gifts: <a href="https://rafaqah.com" target="_blank" rel="noopener">rafaqah.com</a></p>
         <p class="small" style="margin:0">Questions or corrections: <a href="mailto:hello@rafaqah.com">hello@rafaqah.com</a></p></div></section>

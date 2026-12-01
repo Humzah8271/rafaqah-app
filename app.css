@@ -232,6 +232,8 @@ details.inline>p{font-size:.9rem;color:var(--pg-soft);margin:12px 0 0;line-heigh
 .src{font:800 .62rem/1.6 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--pg-accent);margin:10px 0 0}
 .dua .note{font-size:.84rem;color:var(--pg-soft);margin:12px 0 0;line-height:1.65}
 .dua-card{background:var(--pg);color:var(--pg-ink);margin:0;padding:38px 24px 30px;border-radius:28px;box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+/* every small star ornament gets a size, so none can stretch to fill its card */
+.orn-top{display:block;width:26px;height:26px;margin:0 auto 18px;color:var(--gold)}
 .dua-card .orn-top{display:block;width:22px;height:22px;margin:0 auto 14px;color:var(--pg-accent)}
 .dua-card h3{font-size:1.55rem}
 .dua-card .when{font:700 .72rem/1.6 var(--body);letter-spacing:.06em;color:var(--pg-soft);margin:8px auto 16px;max-width:32ch}
@@ -409,6 +411,11 @@ details.inline>p{font-size:.9rem;color:var(--pg-soft);margin:12px 0 0;line-heigh
 .about h3{font-size:1.7rem}
 .about p{color:var(--pg-soft);line-height:1.7}
 .about a{color:var(--pg-accent)}
+.about-brand{display:flex;align-items:center;gap:15px;margin:0 0 22px}
+.about-brand .medal{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 32%,#2C1740,var(--void) 78%);box-shadow:0 0 0 1px rgba(185,154,91,.5),0 10px 24px rgba(18,9,28,.22)}
+.about-brand .logo-mark{width:50px;height:50px}
+.about-brand .wm{font:500 1.55rem/1 var(--display);color:var(--pg-ink)}
+.about-brand .wm small{display:block;font:800 .5rem/1 var(--body);letter-spacing:.42em;margin-top:8px;color:var(--pg-accent)}
 
 /* Mistakes */
 .mlist{list-style:none;margin:0;padding:0}
