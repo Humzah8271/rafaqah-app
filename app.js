@@ -8,7 +8,7 @@
   const C = window.RQ;
   const KEY = 'rafaqah-app-v1';
   const DEFAULTS = { profile: null, scale: 1, translit: true, wake: true, ticks: {}, stages: {}, pack: {}, tawaf: [], sai: [], staleOk: {},
-    city: 'makkah', tfrom: '', tto: 'ar', card: {}, requests: [], unlock: {}, phG: 0 };
+    city: 'makkah', tfrom: '', tto: 'ar', card: {}, requests: [], unlock: {}, phG: 0, instHide: 0 };
   const SCALES = [[1, 'Normal'], [1.15, 'Large'], [1.3, 'Larger']];
   const STALE_MS = 6 * 3600e3;   // a count older than this gets a "still the same one?" check
   const LOCK_MS = 3000;          // ignore a second tap this soon after a count (stops double counts)
@@ -114,8 +114,12 @@
     lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
     mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     swap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3.5-3.5M17 17H5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    card: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 15.5c.6-1.3 1.5-2 2.5-2s1.9.7 2.5 2M14 10h4.5M14 13.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+    card: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 15.5c.6-1.3 1.5-2 2.5-2s1.9.7 2.5 2M14 10h4.5M14 13.5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    share: '<svg class="ico-in" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3.5v11M8 7l4-3.5L16 7M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    addsq: '<svg class="ico-in" viewBox="0 0 24 24" aria-label="Add"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.5v7M8.5 12h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    tick: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
+  const UA = navigator.userAgent, isAndroid = /android/i.test(UA), iosSafari = isIOS && !/crios|fxios|edgios|opios|gsa\//i.test(UA);
 
   function duaCard(id, opts = {}) {
     const d = C.duas[id]; if (!d) return '';
@@ -567,14 +571,35 @@
       ${signoff()}`;
   }
 
-  let installEvent = null, offlineReady = false;
+  /* Add to home screen: the rafaqah.com buttons open app.rafaqah.com/#/install.
+     Android (Chrome, Edge, Samsung): the phone's own one-tap install box. iPhone: Apple allows no automatic
+     install, so we show the two taps (Share, Add to Home Screen). Computer: a QR code for the phone. */
+  let installEvent = null, offlineReady = false, justInstalled = false;
+  function install() {
+    let body;
+    if (standalone || justInstalled) body = `<div class="inst-done"><span class="inst-tick">${ICON.tick}</span><h2>On your home screen</h2>
+        <p>Open Rafaqah from your home screen any time. It works with no signal.</p><a class="btn btn-gold btn-block" href="#/">Open the app <span class="arr">→</span></a></div>`;
+    else if (installEvent) body = `<p class="inst-lede">One tap and Rafaqah sits on your home screen, like any app.</p>
+        <button class="btn btn-gold btn-block inst-big" data-install>${ICON.addsq} Add to home screen</button>`;
+    else if (isIOS) body = `<p class="inst-lede">Two taps. Apple doesn’t let any app add itself, so:</p>
+        <ol class="inst-steps"><li><span class="n">1</span><span>Tap <b>Share</b> ${ICON.share} ${iosSafari ? 'in Safari’s bar. If you can’t see it, tap <b>⋯</b> first.' : 'in your browser.'}</span></li>
+        <li><span class="n">2</span><span>Tap <b>Add to Home Screen</b> ${ICON.addsq} (scroll down if needed), then <b>Add</b>.</span></li></ol>
+        ${iosSafari ? '' : '<p class="small muted">Easiest in Safari: open app.rafaqah.com there.</p>'}`;
+    else if (isAndroid) body = `<p class="inst-lede">If a box pops up, tap <b>Install</b>. If not:</p>
+        <ol class="inst-steps"><li><span class="n">1</span><span>Tap the browser menu <b>⋮</b></span></li><li><span class="n">2</span><span>Tap <b>Install app</b> or <b>Add to Home screen</b></span></li></ol>`;
+    else body = `<p class="inst-lede">Scan this with your phone’s camera, then add it to your home screen there.</p>
+        <img class="inst-qr" src="promo/app-qr.svg" alt="QR code for app.rafaqah.com" width="180" height="180">`;
+    return `${hero('welcome', 'short')}
+      <section class="intro"><p class="kicker">Free app</p><h1>Add Rafaqah<em>to your home screen</em></h1>
+        <p class="lede">Then it opens like any app, even with no signal.</p></section>
+      <div class="page inst">${body}</div>`;
+  }
+
   function more() {
     const seg = (attr, o, cur) => `<div class="seg-ctl" role="group">${o.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join('')}</div>`;
-    let install;
-    if (standalone) install = '<p style="margin:0">Rafaqah is on your home screen. ✓</p>';
-    else if (installEvent) install = '<button class="btn btn-gold btn-block" data-install>Add to my home screen</button>';
-    else if (isIOS) install = '<p style="margin:0">In Safari, tap Share, then <b>Add to Home Screen</b>.</p>';
-    else install = '<p style="margin:0">Open the browser menu (⋮), then <b>Install app</b>.</p>';
+    const install = standalone ? '<p style="margin:0">Rafaqah is on your home screen. ✓</p>'
+      : installEvent ? '<button class="btn btn-gold btn-block" data-install>Add to home screen</button>'
+      : '<a class="btn btn-gold btn-block" href="#/install">Add to home screen</a>';
     const offline = !/^https?:$/.test(location.protocol) ? '' : offlineReady
       ? '<p class="small" style="color:var(--ok);margin:12px 0 0">✓ Works without a signal.</p>'
       : '<p class="small muted" style="margin:12px 0 0">Saving for use without a signal…</p>';
@@ -733,12 +758,12 @@
 
   /* ---------- router ---------- */
   let current = '';
-  const TITLES = { home: 'Home', steps: 'Steps', counter: 'Counter', tawaf: 'Tawaf counter', sai: 'Sa’ee counter', duas: 'Duas', dua: 'Dua', packing: 'Packing list', mistakes: 'Mistakes to avoid', more: 'More', step: 'Step', welcome: 'Welcome', help: 'Help', card: 'My card', requests: 'My dua list', videos: 'How-to videos' };
+  const TITLES = { home: 'Home', steps: 'Steps', counter: 'Counter', tawaf: 'Tawaf counter', sai: 'Sa’ee counter', duas: 'Duas', dua: 'Dua', packing: 'Packing list', mistakes: 'Mistakes to avoid', more: 'More', step: 'Step', welcome: 'Welcome', help: 'Help', card: 'My card', requests: 'My dua list', videos: 'How-to videos', install: 'Add to home screen' };
   const TAB = { home: 'home', steps: 'steps', step: 'steps', mistakes: 'steps', counter: 'counter', tawaf: 'counter', sai: 'counter', duas: 'duas', dua: 'duas', requests: 'duas', help: 'help', card: 'help' };
   function render() {
     const [name0 = '', arg = ''] = location.hash.replace(/^#\/?/, '').split('/');
     let name = name0 || 'home', html;
-    if (!S.profile && name !== 'more') name = 'welcome';
+    if (!S.profile && name !== 'more' && name !== 'install') name = 'welcome';
     switch (name) {
       case 'welcome': html = welcome(); break;
       case 'home': html = home(); break;
@@ -754,6 +779,7 @@
       case 'card': html = card(); break;
       case 'requests': html = requests(); break;
       case 'videos': html = videos(); break;
+      case 'install': html = install(); break;
       case 'more': html = more(); break;
     }
     if (html == null) { location.replace('#/'); return; }
@@ -791,6 +817,8 @@
     if (hadFocus) { const b = view.querySelector('[data-count]'); if (b) b.focus({ preventScroll: true }); }
     barNote(name);
     wantWake(name === 'tawaf' || name === 'sai');
+    const ib = document.getElementById('instBar');   // gentle reminder in the browser; never inside the installed app
+    if (ib) ib.hidden = standalone || justInstalled || ['install', 'welcome', 'tawaf', 'sai'].includes(name) || Date.now() < (S.instHide || 0);
   }
   function barNote(name) {
     const el = document.getElementById('barNote');
@@ -928,7 +956,11 @@
 
   function applyScale() { document.documentElement.style.setProperty('--scale', S.scale || 1); }
 
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (current.startsWith('more')) render(); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if (/^(more|install)/.test(current)) render(); });
+  window.addEventListener('appinstalled', () => { installEvent = null; justInstalled = true; toast('Added to your home screen.'); render(); });
+  document.getElementById('instBar').addEventListener('click', e => {
+    if (e.target.closest('[data-inst-hide]')) { e.preventDefault(); S.instHide = Date.now() + 3 * 864e5; save(); render(); }
+  });
   window.addEventListener('hashchange', () => { closeShow(); closeSheet(); render(); });
   window.addEventListener('storage', e => { if (e.key === KEY) { Object.assign(S, load()); render(); } });
   window.addEventListener('pagehide', stopAudio);
