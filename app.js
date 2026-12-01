@@ -967,6 +967,12 @@
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
+    // when a new version takes over, reload once so nobody sees an old copy (never while counting)
+    const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded || /^(tawaf|sai)/.test(current)) return;
+      reloaded = true; location.reload();
+    });
     navigator.serviceWorker.ready.then(() => { offlineReady = true; if (current.startsWith('more')) render(); });
     if (standalone && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   }
