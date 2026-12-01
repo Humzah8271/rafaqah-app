@@ -574,25 +574,53 @@
   /* Add to home screen: the rafaqah.com buttons open app.rafaqah.com/#/install.
      Android (Chrome, Edge, Samsung): the phone's own one-tap install box. iPhone: Apple allows no automatic
      install, so we show the two taps (Share, Add to Home Screen). Computer: a QR code for the phone. */
-  let installEvent = null, offlineReady = false, justInstalled = false;
+  let installEvent = null, offlineReady = false, justInstalled = false, instOS = isIOS ? 'ios' : 'android';
+  /* Picture guides: phone screens drawn to match iOS 26 Safari (Apple support, "Turn a website into an app")
+     and Android Chrome (Google: More, then Install app). Each step: [caption, screen]. */
+  const appIco = '<img class="m-ico" src="icons/apple-touch-icon.png" alt="">';
+  const tapDot = '<i class="m-tap" aria-hidden="true"></i>';
+  const mPage = `<div class="m-page"><div class="m-brand">${appIco}<b>Rafaqah</b></div><p class="m-h">Add Rafaqah<br><em>to your home screen</em></p><span class="m-line"></span><span class="m-line s"></span></div>`;
+  const mHome = `<div class="m-home">${Array.from({ length: 11 }, (_, i) => i === 6 ? `<span class="m-app me">${appIco}<small>Rafaqah</small>${tapDot}</span>` : `<span class="m-app"><i style="--h:${(i * 47) % 360}"></i><small></small></span>`).join('')}</div>`;
+  const GUIDE = {
+    ios: [
+      ['Tap <b>⋯</b> at the bottom of Safari, then tap <b>Share</b>. <small>Older iPhone? Tap the Share button straight away.</small>',
+        `${mPage}<div class="m-sbar"><span>‹</span><span class="m-url">app.rafaqah.com</span><span class="m-hit">⋯${tapDot}</span></div>`],
+      ['Scroll down and tap <b>Add to Home Screen</b>.',
+        `${mPage}<div class="m-sheet"><div class="m-sh-top">${appIco}<span><b>Rafaqah</b><small>app.rafaqah.com</small></span></div>
+          <div class="m-row">Copy</div><div class="m-row">Add to Favourites</div><div class="m-row">Add Bookmark</div>
+          <div class="m-row m-hit">Add to Home Screen <span class="m-plus">⊞</span>${tapDot}</div><div class="m-row">Find on Page</div></div>`],
+      ['Leave <b>Open as Web App</b> on, then tap <b>Add</b>.',
+        `<div class="m-dialog"><div class="m-nav"><span>Cancel</span><b>Add to Home Screen</b><span class="m-hit m-blue">Add${tapDot}</span></div>
+          <div class="m-card">${appIco}<span><b>Rafaqah</b><small>app.rafaqah.com</small></span></div>
+          <div class="m-card m-toggle"><span>Open as Web App</span><i class="m-sw"></i></div></div>`],
+      ['Done. Open <b>Rafaqah</b> from your Home Screen, like any app.', mHome]
+    ],
+    android: [
+      ['Tap the gold <b>Add to home screen</b> button. <small>No button? Tap <b>⋮</b> at the top right, then <b>Install app</b>.</small>',
+        `<div class="m-cbar"><span class="m-url">app.rafaqah.com</span><span>⋮</span></div>${mPage}<div class="m-gold m-hit">Add to home screen${tapDot}</div>`],
+      ['Tap <b>Install</b>.',
+        `${mPage}<div class="m-shade"></div><div class="m-adlg"><b>Install app</b><div class="m-card">${appIco}<span><b>Rafaqah</b><small>app.rafaqah.com</small></span></div>
+          <div class="m-btns"><span>Cancel</span><span class="m-hit m-blue">Install${tapDot}</span></div></div>`],
+      ['Done. Open <b>Rafaqah</b> from your home screen, like any app.', mHome]
+    ]
+  };
+  const guide = os => `<ol class="shots">${GUIDE[os].map(([cap, screen], i) => `<li class="shot rv"><p class="shot-cap"><span class="n">${i + 1}</span><span>${cap}</span></p>
+      <div class="mock mock--${os}"><div class="m-screen">${screen}</div></div></li>`).join('')}</ol>`;
   function install() {
-    let body;
-    if (standalone || justInstalled) body = `<div class="inst-done"><span class="inst-tick">${ICON.tick}</span><h2>On your home screen</h2>
-        <p>Open Rafaqah from your home screen any time. It works with no signal.</p><a class="btn btn-gold btn-block" href="#/">Open the app <span class="arr">→</span></a></div>`;
-    else if (installEvent) body = `<p class="inst-lede">One tap and Rafaqah sits on your home screen, like any app.</p>
-        <button class="btn btn-gold btn-block inst-big" data-install>${ICON.addsq} Add to home screen</button>`;
-    else if (isIOS) body = `<p class="inst-lede">Two taps. Apple doesn’t let any app add itself, so:</p>
-        <ol class="inst-steps"><li><span class="n">1</span><span>Tap <b>Share</b> ${ICON.share} ${iosSafari ? 'in Safari’s bar. If you can’t see it, tap <b>⋯</b> first.' : 'in your browser.'}</span></li>
-        <li><span class="n">2</span><span>Tap <b>Add to Home Screen</b> ${ICON.addsq} (scroll down if needed), then <b>Add</b>.</span></li></ol>
-        ${iosSafari ? '' : '<p class="small muted">Easiest in Safari: open app.rafaqah.com there.</p>'}`;
-    else if (isAndroid) body = `<p class="inst-lede">If a box pops up, tap <b>Install</b>. If not:</p>
-        <ol class="inst-steps"><li><span class="n">1</span><span>Tap the browser menu <b>⋮</b></span></li><li><span class="n">2</span><span>Tap <b>Install app</b> or <b>Add to Home screen</b></span></li></ol>`;
-    else body = `<p class="inst-lede">Scan this with your phone’s camera, then add it to your home screen there.</p>
-        <img class="inst-qr" src="promo/app-qr.svg" alt="QR code for app.rafaqah.com" width="180" height="180">`;
+    if (standalone || justInstalled) return `${hero('welcome', 'short')}<section class="intro"><p class="kicker">Free app</p><h1>Rafaqah is on<em>your home screen</em></h1></section>
+      <div class="page inst"><div class="inst-done"><span class="inst-tick">${ICON.tick}</span><p>Open it from your home screen any time. It works with no signal.</p>
+      <a class="btn btn-gold btn-block" href="#/">Open the app <span class="arr">→</span></a></div></div>`;
+    const os = instOS;
+    const one = installEvent ? `<button class="btn btn-gold btn-block inst-big" data-install>${ICON.addsq} Add to home screen</button><p class="inst-or">Or follow the pictures:</p>` : '';
+    const desk = !isIOS && !isAndroid ? `<div class="inst-desk"><img class="inst-qr" src="promo/app-qr.svg" alt="QR code for app.rafaqah.com" width="160" height="160"><p>On a computer? Scan this with your phone’s camera first.</p></div>` : '';
     return `${hero('welcome', 'short')}
       <section class="intro"><p class="kicker">Free app</p><h1>Add Rafaqah<em>to your home screen</em></h1>
-        <p class="lede">Then it opens like any app, even with no signal.</p></section>
-      <div class="page inst">${body}</div>`;
+        <p class="lede">${os === 'ios' ? '3 quick taps' : '2 quick taps'}. Then it opens like any app, even with no signal.</p></section>
+      <div class="page inst">${desk}
+        <div class="seg-ctl inst-os" role="group" aria-label="Phone">${[['ios', 'iPhone'], ['android', 'Android']].map(([k, l]) => `<button data-inst-os="${k}" aria-pressed="${os === k}">${l}</button>`).join('')}</div>
+        ${one}${guide(os)}
+        ${os === 'ios' && isIOS && !iosSafari ? '<p class="small muted" style="margin-top:18px">Using Chrome on iPhone? Tap Share at the top, then Add to Home Screen. It’s easiest in Safari.</p>' : ''}
+      </div>`;
   }
 
   function more() {
@@ -903,6 +931,7 @@
     else if (d.reqDel) { const i = Number(d.reqDel); if (confirm(`Remove ${S.requests[i].n} from your list?`)) { S.requests.splice(i, 1); save(); render(); } }
     else if ('reqReset' in d) { S.requests.forEach(r => { r.d = false; }); save(); render(); }
     else if (d.vid) videoSheet(d.vid);
+    else if (d.instOs) { instOS = d.instOs; render(); }
     else if ('langOpen' in d) langSheet();
   });
   view.addEventListener('change', e => {

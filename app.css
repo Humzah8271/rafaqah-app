@@ -660,3 +660,70 @@ html.rf-rtl #view :is(h1,h2,h3,p,li,small,b):not(.ar):not(.tr):not(.ph-ar):not(.
 .inst-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .inst-bar button{width:34px;height:34px;border:0;border-radius:50%;background:rgba(36,18,47,.12);color:#24122F;font-size:1.2rem;line-height:1;cursor:pointer}
 body.locked .inst-bar{display:none}
+
+/* ===== Install guide with phone pictures (1 Dec 2026, last) ===== */
+.inst-os{margin:0 0 22px}
+.inst-or{text-align:center;color:var(--pg-soft);font-size:.86rem;margin:16px 0 6px}
+.inst-desk{display:flex;align-items:center;gap:16px;margin:0 0 24px;padding:14px;border-radius:18px;background:var(--pg-tint);border:1px solid var(--pg-hair)}
+.inst-desk .inst-qr{width:110px;height:110px;margin:0;flex:none}
+.inst-desk p{margin:0;color:var(--pg-ink);font-weight:600}
+.shots{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:30px}
+.shot-cap{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;color:var(--pg-ink);font-size:1.05rem;line-height:1.5}
+.shot-cap .n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#EEDAA9,#B99A5B);color:#24122F;font:800 .95rem var(--body)}
+.shot-cap small{display:block;margin-top:4px;color:var(--pg-soft);font-size:.86rem}
+.mock{width:min(240px,72vw);aspect-ratio:9/18.5;margin:0 auto;padding:8px;border-radius:38px;background:#0E0A12;box-shadow:0 24px 50px -24px rgba(36,18,47,.7),0 0 0 1px rgba(214,186,128,.4)}
+.m-screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#1A0D27;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#111}
+.mock--android .m-screen{border-radius:24px}
+.m-screen small{font-size:9px}
+.m-ico{width:30px;height:30px;border-radius:8px;flex:none;display:block}
+/* the app page behind the browser */
+.m-page{position:absolute;inset:0;padding:44px 16px 0;background:linear-gradient(180deg,#2A1638,#12091C);color:#F7F2E9}
+.m-brand{display:flex;align-items:center;gap:6px;font:500 13px var(--display)}
+.m-brand .m-ico{width:20px;height:20px;border-radius:5px}
+.m-h{margin:26px 0 12px;font:500 17px/1.15 var(--display)}
+.m-h em{color:#E5CC92}
+.m-line{display:block;height:6px;border-radius:3px;background:rgba(247,242,233,.25);margin:0 0 8px;width:85%}
+.m-line.s{width:55%}
+/* the tap highlight */
+.m-hit{position:relative;box-shadow:0 0 0 3px #D6B26A,0 0 18px rgba(214,178,106,.9)!important}
+.m-tap{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;animation:mtap 1.6s ease-out infinite;pointer-events:none}
+@keyframes mtap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.m-tap{animation:none}}
+/* iPhone: Safari's bottom bar, the share sheet, the Add screen */
+.m-sbar{position:absolute;left:10px;right:10px;bottom:16px;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;background:rgba(250,250,252,.92);font-size:15px;color:#222}
+.m-sbar .m-url{flex:1;text-align:center;font-size:10px;color:#333;background:rgba(0,0,0,.06);border-radius:999px;padding:6px 4px}
+.m-sbar .m-hit{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;font-weight:700}
+.m-sheet{position:absolute;left:0;right:0;bottom:0;height:74%;padding:12px 10px;border-radius:20px 20px 0 0;background:#F2F2F7}
+.m-sh-top{display:flex;align-items:center;gap:8px;padding:0 4px 10px;border-bottom:1px solid #ddd;margin-bottom:8px;font-size:11px}
+.m-sh-top small,.m-card small{display:block;color:#888}
+.m-row{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px;padding:9px 12px;border-radius:12px;background:#fff;font-size:11px;color:#111}
+.m-plus{font-size:15px;color:#333}
+.m-dialog{position:absolute;inset:0;padding:40px 10px 0;background:#F2F2F7}
+.m-nav{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 16px;font-size:10px}
+.m-nav b{font-size:10px}
+.m-nav span{color:#0A84FF;padding:4px 6px;border-radius:8px}
+.m-blue{color:#0A84FF!important;font-weight:700}
+.m-card{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fff;font-size:11px}
+.m-toggle{justify-content:space-between}
+.m-sw{position:relative;width:34px;height:20px;border-radius:999px;background:#34C759}
+.m-sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+/* Home Screen */
+.m-home{position:absolute;inset:0;padding:46px 14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;align-content:start;background:linear-gradient(160deg,#5E7FB8,#2B3F6B 55%,#1C2848)}
+.m-app{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.m-app i{display:block;width:38px;height:38px;border-radius:10px;background:hsl(var(--h) 45% 62%);opacity:.75}
+.m-app small{height:6px;width:30px;border-radius:3px;background:rgba(255,255,255,.4)}
+.m-app.me .m-ico{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 3px #D6B26A,0 0 18px rgba(214,178,106,.9)}
+.m-app.me small{height:auto;width:auto;background:none;color:#fff;font-size:9px;font-weight:600}
+.m-app.me .m-tap{top:19px}
+/* Android: Chrome's bar, the gold button, the Install box */
+.m-cbar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:26px 10px 8px;background:#fff;font-size:16px;color:#333}
+.m-cbar .m-url{flex:1;font-size:10px;padding:6px 10px;border-radius:999px;background:#eef0f3;color:#333}
+.mock--android .m-page{padding-top:74px}
+.m-gold{position:absolute;left:16px;right:16px;bottom:60px;padding:11px;border-radius:999px;text-align:center;font:800 11px var(--body);color:#24122F;background:linear-gradient(135deg,#EEDAA9,#B99A5B)}
+.m-shade{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.m-adlg{position:absolute;left:14px;right:14px;top:34%;padding:16px 14px 10px;border-radius:22px;background:#fff;font-size:12px}
+.m-adlg>b{display:block;margin:0 0 12px;font-size:14px}
+.m-adlg .m-card{padding:0;background:none}
+.m-btns{display:flex;justify-content:flex-end;gap:6px;font-size:11px;font-weight:700}
+.m-btns span{padding:7px 10px;border-radius:999px;color:#1A73E8}
+.m-row .m-tap,.m-gold .m-tap{left:84%}
