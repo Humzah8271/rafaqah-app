@@ -1,6 +1,6 @@
 /* Rafaqah app: saves every file on the phone so it opens without a signal.
    When you change any file, raise the number in CACHE (v1 -> v2) so phones pick up the new version. */
-const CACHE = 'rafaqah-app-v5';
+const CACHE = 'rafaqah-app-v6';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'content.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
@@ -8,7 +8,8 @@ const FILES = [
   'fonts/rf-cormorant-normal-300-700-latin.woff2', 'fonts/rf-cormorant-normal-300-700-latin-ext.woff2',
   'fonts/rf-cormorant-italic-300-700-latin.woff2', 'fonts/rf-cormorant-italic-300-700-latin-ext.woff2',
   'fonts/rf-manrope-normal-300-800-latin.woff2', 'fonts/rf-manrope-normal-300-800-latin-ext.woff2',
-  ...['welcome', 'prepare', 'ihram', 'arrive', 'tawaf', 'sai', 'hair', 'complete', 'duas', 'packing', 'mistakes', 'journey', 'more'].map(n => `art/${n}.webp`)
+  ...['welcome', 'prepare', 'ihram', 'arrive', 'tawaf', 'sai', 'hair', 'complete', 'duas', 'packing', 'mistakes', 'journey', 'more', 'phrases'].map(n => `art/${n}.webp`),
+  ...['help', 'lost', 'group', 'hotel', 'number', 'gate', 'toilet', 'wudu', 'sisters', 'masa', 'doctor', 'ambulance', 'diabetes', 'pharmacy', 'bag', 'property', 'noarabic', 'english', 'taxi', 'thanks'].map(n => `audio/ph-${n}.mp3`)
 ];
 
 self.addEventListener('install', e => {

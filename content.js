@@ -5,7 +5,7 @@
    Quran Arabic was copied from quran.com (imlaei script) and matched letter for letter on 18 Nov 2026.
    who: "b" = brothers only, "s" = sisters only, missing = everyone. */
 window.RQ = {
-  version: "1.0 (18 Nov 2026)",
+  version: "2.0 (1 Dec 2026)",
   disclaimer: "Where scholars differ, follow your own scholar or group leader.",
 
   reminder: { ar: "وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ", en: "And complete the Hajj and Umrah for Allah.", ref: "Quran · Al-Baqarah 2:196" },
@@ -15,13 +15,13 @@ window.RQ = {
       title: "Entering ihram for Umrah", when: "At or before the miqat",
       ar: "لَبَّيْكَ اللَّهُمَّ عُمْرَةً", tr: "Labbayka Allāhumma ʿumratan",
       en: "Here I am, O Allah, for Umrah.",
-      note: "The intention is in your heart. A long spoken “intention prayer” is not required."
+      note: "The intention is in your heart. No long “intention prayer” is needed."
     },
     condition: {
       title: "The condition (only if you may not finish)", when: "When entering ihram, only if you reasonably fear illness or another obstacle",
       ar: "فَإِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي", tr: "Fa in ḥabasanī ḥābisun fa maḥillī ḥaythu ḥabastanī",
       en: "If anything stops me, I leave ihram where You stop me.",
-      note: "Not a routine requirement for everyone. If something genuinely stops you, you may come out of ihram where you are, without a penalty."
+      note: "Only if you fear you can’t finish. If you are then stopped, you leave ihram where you are, with no penalty."
     },
     talbiyah: {
       title: "The talbiyah", when: "Often, from entering ihram until you begin tawaf",
@@ -41,7 +41,7 @@ window.RQ = {
       title: "At the Black Stone", when: "At the start, and each time you reach it",
       ar: "بِسْمِ اللَّهِ، وَاللَّهُ أَكْبَرُ", tr: "Bismillāh, wallāhu akbar",
       en: "In the name of Allah. Allah is the Greatest.",
-      note: "Each later time, raise your right hand towards it and say Allāhu akbar."
+      note: "Each time after: raise your right hand and say Allāhu akbar."
     },
     yemeni: {
       title: "Between the Yemeni corner and the Black Stone", when: "Every circuit of tawaf",
@@ -54,7 +54,7 @@ window.RQ = {
       quran: true, ref: "Quran · Al-Baqarah 2:125",
       ar: "وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى",
       en: "And take the standing place of Ibrahim as a place of prayer.",
-      note: "You may recite this before praying. Many recite Surah al-Kafirun (109) in the first rak’ah and Surah al-Ikhlas (112) in the second."
+      note: "Many recite al-Kafirun, then al-Ikhlas, in the 2 rak’ahs."
     },
     safaVerse: {
       title: "Climbing Safa", when: "The first time only, at the start of sa’ee",
@@ -78,7 +78,7 @@ window.RQ = {
       ar: "رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ", tr: "Rabbighfir warḥam, innaka antal-aʿazzul-akram",
       en: "My Lord, forgive and have mercy. You are the Most Mighty, the Most Generous.",
       src: "Reported from the Companion Ibn Masʿud · Muṣannaf Ibn Abī Shaybah",
-      note: "Not a saying of the Prophet ﷺ and not a required formula. Any dua or dhikr is fine."
+      note: "From a Companion, not the Prophet ﷺ. Any dua is fine."
     },
     acceptance: {
       title: "A dua for acceptance", when: "When your Umrah is complete",
@@ -91,7 +91,7 @@ window.RQ = {
       quran: true, ref: "Quran · Az-Zukhruf 43:13–14",
       ar: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",
       en: "Glory be to the One who has placed this at our service, when we could not have done it ourselves. And to our Lord we will surely return.",
-      note: "Begin with Allāhu akbar three times, then recite the verse."
+      note: "Say Allāhu akbar 3 times first."
     },
     leaveMosque: {
       title: "Leaving the mosque", when: "Left foot first",
@@ -107,164 +107,163 @@ window.RQ = {
   stages: [
     {
       id: "prepare", n: 1, title: "Before you travel", tag: "Weeks before",
-      intro: "A little preparation now makes the day itself calm.",
+      intro: "A little preparation makes the day calm.",
       sections: [
-        { h: "Two to four weeks before", todo: true, items: [
-          { t: "Make sincere tawbah (repentance). Settle any debts you can, and ask forgiveness from people you have wronged." },
-          { t: "Learn the steps in this app, and practise the duas out loud." },
-          { t: "Check your visa and vaccinations with your travel agent and the official Saudi Nusuk app." },
-          { t: "Write your list of duas, including the people who asked you to pray for them." },
-          { t: "Go through the packing list.", link: "#/packing", linkText: "Open the packing list" }
+        { h: "Weeks before", todo: true, items: [
+          { t: "Make sincere tawbah, and settle any debts you can." },
+          { t: "Check your visa and vaccinations (Nusuk app)." },
+          { t: "Practise the duas out loud." },
+          { t: "Collect dua requests from family and friends.", link: "#/requests", linkText: "My dua list" },
+          { t: "Pack your bag.", link: "#/packing", linkText: "Packing list" }
         ]},
         { h: "Periods", who: "s", items: [
-          { t: "If your period starts before your Umrah, you still enter ihram at the miqat. Do not perform tawaf while menstruating; wait until your period ends, do ghusl, then perform tawaf." },
-          { t: "If your period begins after a valid tawaf, you may complete sa’ee and cut your hair." },
-          { t: "If you cannot stay until you are pure, ask a scholar for an individual ruling before leaving or before trying to come out of ihram." }
+          { t: "Period before Umrah? Still enter ihram at the miqat. Do tawaf only once it ends and you have done ghusl." },
+          { t: "Period starts after a valid tawaf? You can still do sa’ee and cut your hair." },
+          { t: "Can’t stay until it ends? Ask a scholar before you leave." }
         ]},
         { h: "The day you leave", todo: true, items: [
-          { t: "Trim your nails, remove unwanted body hair and do ghusl at home." },
-          { t: "Applying perfume to the body before entering ihram is recommended. Don’t perfume the ihram cloths, and don’t reapply perfume once in ihram.", who: "b" },
-          { t: "You can put on the ihram cloths at home or at the airport. Putting on the cloths is not entering ihram: that happens with the intention, at or before the miqat.", who: "b" },
-          { t: "If you will cross the miqat in the air, keep your ihram in your hand luggage, not in the hold." },
-          { t: "Say the dua for setting off.", dua: "travel" }
+          { t: "Trim your nails, remove unwanted hair and do ghusl." },
+          { t: "Perfume your body, not the cloths, before ihram. None once in ihram.", who: "b" },
+          { t: "Wear the ihram cloths at home or the airport. You enter ihram later, with the intention.", who: "b" },
+          { t: "Flying over the miqat? Keep your ihram in your hand luggage." },
+          { t: "As you set off, say:", dua: "travel" }
         ]}
       ]
     },
     {
       id: "ihram", n: 2, title: "Ihram", tag: "At the miqat",
-      intro: "The miqat is the boundary where you must already be in ihram.",
+      intro: "Be in ihram before you cross the miqat.",
       sections: [
         { h: "What to wear", items: [
-          { t: "A waist wrapper (izar) and an upper wrap (rida); clean white cloth is recommended. Hems, sewn labels and belts are fine. Not allowed: clothing tailored to the body or limbs, such as shirts and trousers.", who: "b" },
-          { t: "Sandals that leave the top of the foot and the ankle bone uncovered. Don’t cover your head.", who: "b" },
-          { t: "Loose, opaque, modest clothing in any colour. Do not wear a niqab or gloves. You may cover your face with your outer covering in front of non-mahram men; according to the view followed here, it may touch your face.", who: "s" }
+          { t: "Two plain white sheets: one round the waist, one over the shoulders. Nothing tailored to the body, like shirts or trousers.", who: "b", more: "Hems, sewn labels and belts are fine." },
+          { t: "Sandals that show the ankle bone. Keep your head uncovered.", who: "b" },
+          { t: "Loose, modest clothes in any colour. No niqab or gloves.", who: "s", more: "You may let your outer covering hang over your face in front of non-mahram men; in the view followed here it may touch your face." }
         ]},
         { h: "Where is my miqat?", items: [
-          { t: "Flying straight from the UK to Jeddah: enter ihram before crossing the miqat. Prepare early and confirm the timing with the crew. Jeddah is beyond the miqat, so don’t wait until you land." },
-          { t: "A typical direct UK route passes in line with al-Juhfah, near Rabigh, but the actual route decides this." },
-          { t: "Going to Madinah first: your miqat is Dhul Hulayfah (Abyar Ali), on the way out of Madinah to Makkah." }
+          { t: "Flying from the UK to Jeddah: enter ihram in the air, before the miqat. Ask the crew when. Don’t wait for Jeddah.", more: "A typical direct UK route passes in line with al-Juhfah, near Rabigh, but the actual route decides this." },
+          { t: "Going to Madinah first: your miqat is Dhul Hulayfah (Abyar Ali)." }
         ]},
         { h: "Entering ihram", steps: true, items: [
-          { t: "At or before the miqat, intend Umrah in your heart and say:", dua: "intention" },
-          { t: "Only if you reasonably fear you may not be able to finish (for example, illness), add this condition:", dua: "condition" },
-          { t: "Say the talbiyah often from now until you begin tawaf.", dua: "talbiyah" }
+          { t: "At the miqat, intend Umrah in your heart and say:", dua: "intention" },
+          { t: "Afraid you may not finish, for example through illness? Add:", dua: "condition" },
+          { t: "Say the talbiyah often until tawaf begins.", dua: "talbiyah" }
         ]},
         { h: "Not allowed in ihram", warn: true, items: [
-          { t: "Perfume, or scented soap, shampoo or wipes. Pack unscented ones." },
-          { t: "Cutting or removing hair, or cutting nails." },
-          { t: "Clothing tailored to the body or limbs (shirts, trousers, underwear), or covering the head.", who: "b" },
-          { t: "Wearing a niqab or gloves.", who: "s" },
-          { t: "Hunting, or harming animals." },
-          { t: "Marital relations, or anything leading to them. Arguing and bad language." },
-          { t: "Getting married, or arranging a marriage." }
+          { t: "Perfume, or scented soap and wipes." },
+          { t: "Cutting hair or nails." },
+          { t: "Fitted clothes, or covering your head.", who: "b" },
+          { t: "A niqab or gloves.", who: "s" },
+          { t: "Hunting or harming animals." },
+          { t: "Intimacy, arguing and bad language." },
+          { t: "Getting married." }
         ]},
-        { h: "If a restriction is broken", more: true, items: [
-          { t: "According to the view followed here, genuine forgetfulness, ignorance or being forced excuses you from expiation. Stop as soon as you realise." },
-          { t: "Deliberate breaches have different rulings. For clothing, perfume and similar breaches, the expiation (fidyat al-adhā) is a choice of: fasting three days, feeding six poor people, or sacrificing a sheep." },
-          { t: "Marital relations and hunting have separate, more serious rulings: ask a scholar." },
-          { t: "Hanafi rulings differ on several of these points. Ask your own scholar if you follow the Hanafi school." }
+        { h: "If a rule is broken", more: true, items: [
+          { t: "Forgot, didn’t know, or were forced? No penalty in the view followed here. Stop as soon as you realise." },
+          { t: "On purpose (for example clothes or perfume): fast 3 days, feed 6 poor people, or sacrifice a sheep." },
+          { t: "Intimacy and hunting are more serious. Ask a scholar." },
+          { t: "Hanafi rulings differ. Ask your own scholar." }
         ]}
       ]
     },
     {
       id: "arrive", n: 3, title: "Arriving in Makkah", tag: "Before tawaf",
-      intro: "Take your time. You stay in ihram until your Umrah is complete.",
+      intro: "Take your time. You stay in ihram until the end.",
       sections: [
         { h: "Getting ready", steps: true, items: [
-          { t: "Settle at your hotel and rest if you need to. You stay in ihram." },
-          { t: "Agree a meeting point and a time with your group. Men and women pray in separate areas, so choose a gate number before you go in." },
-          { t: "Take a shoe bag, so your shoes come with you and are never lost at the door." },
-          { t: "Make wudu before tawaf.", more: "The majority regard wudu as a condition of tawaf; the Hanafis regard it as wajib rather than a condition; some other scholars do not consider it obligatory." },
-          { t: "Enter Masjid al-Haram with your right foot and say:", dua: "enterMosque" },
-          { t: "When you first see the Kaaba, make any dua you like, sincerely." },
-          { t: "Stop saying the talbiyah when you begin tawaf." }
+          { t: "Rest at your hotel first if you need to." },
+          { t: "Agree a meeting gate and time with your group.", link: "#/card", linkText: "Save it in My card" },
+          { t: "Take a bag for your shoes." },
+          { t: "Make wudu.", more: "Most scholars make wudu a condition of tawaf. Hanafis call it wajib; a few scholars don’t require it." },
+          { t: "Enter with your right foot and say:", dua: "enterMosque" },
+          { t: "When you first see the Kaaba, make any dua you like." },
+          { t: "Stop the talbiyah when tawaf begins." }
         ]}
       ]
     },
     {
       id: "tawaf", n: 4, title: "Tawaf", tag: "7 circuits", counter: "tawaf",
-      intro: "Seven circuits around the Kaaba, keeping it on your left.",
+      intro: "Seven circuits, the Kaaba on your left.",
       sections: [
         { h: "Getting ready", who: "b", items: [
-          { t: "Idtiba’: put the middle of the rida under your right armpit, with both ends over your left shoulder, so your right shoulder is bare. Only during this tawaf; cover it again afterwards, including for prayer.", who: "b" }
+          { t: "Uncover your right shoulder (idtiba’) for this tawaf only.", who: "b", more: "Put the middle of the top sheet under your right arm, with both ends over your left shoulder. Cover it again afterwards, including for prayer." }
         ]},
         { h: "Where to start", steps: true, items: [
-          { t: "Start at the corner with the Black Stone. There is a brown line on the floor and a green light on the wall opposite it." },
-          { t: "Face the Black Stone. If you can kiss or touch it without pushing anyone, do so. Otherwise raise your right hand towards it, without kissing your hand, and say:", dua: "blackStone" },
-          { t: "Never push or harm others to reach the Stone." }
+          { t: "Start at the Black Stone corner: brown line on the floor, green light on the wall." },
+          { t: "Face the Stone. Touch or kiss it if easy; if not, raise your right hand and say:", dua: "blackStone" },
+          { t: "Never push anyone to reach it." }
         ]},
         { h: "Walking the circuits", steps: true, items: [
-          { t: "Walk anticlockwise, keeping the Kaaba on your left." },
-          { t: "Raml, first 3 circuits only: walk briskly with short steps, if the crowd allows. Walk normally in circuits 4 to 7.", who: "b" },
-          { t: "Go around the outside of the semicircular wall, al-Hijr. A circuit that passes through the Hijr does not count." },
-          { t: "Yemeni corner (the corner before the Black Stone): touch it with your right hand if it is easy. Don’t kiss it. If you can’t reach it, walk on with no gesture." },
+          { t: "Walk anticlockwise, the Kaaba on your left." },
+          { t: "First 3 circuits: raml (brisk, short steps) if the crowd allows.", who: "b" },
+          { t: "Stay outside the curved wall (al-Hijr), or the circuit won’t count." },
+          { t: "Yemeni corner: touch it if easy. Don’t kiss it or wave at it." },
           { t: "Between the Yemeni corner and the Black Stone:", dua: "yemeni" },
-          { t: "Each time you reach the Black Stone, raise your right hand towards it and say Allāhu akbar. That completes one circuit." },
-          { t: "There is no special dua for each circuit. Make your own duas, in your own language, or recite the Quran you know." }
+          { t: "Back at the Black Stone: raise your right hand and say Allāhu akbar. One circuit done." },
+          { t: "There is no set dua for each circuit. Use your own words." }
         ]},
         { h: "Lost count?", more: true, items: [
-          { t: "If neither number seems more likely, go with the lower number you are sure of. Some scholars allow you to act on what you strongly think is right. Ignore doubts that come after you have finished, and don’t act on recurring, obsessive doubts." }
+          { t: "Go with the lower number you are sure of. Ignore doubts once you have finished." }
         ]},
         { h: "After the 7 circuits", steps: true, items: [
-          { t: "Cover your right shoulder again.", who: "b" },
-          { t: "Pray 2 rak’ahs behind Maqam Ibrahim if there is room; otherwise anywhere in the mosque.", dua: "maqam" },
-          { t: "Drink Zamzam water and make dua." },
-          { t: "If it is easily possible, go back and touch the Black Stone (no gesture from a distance). If you can’t, go straight to sa’ee. This is recommended, not required." }
+          { t: "Cover your right shoulder.", who: "b" },
+          { t: "Pray 2 rak’ahs behind Maqam Ibrahim if there is room, or anywhere in the mosque.", dua: "maqam" },
+          { t: "Drink Zamzam and make dua." },
+          { t: "Touch the Black Stone again if it is easy (optional), then go to sa’ee." }
         ]}
       ]
     },
     {
       id: "sai", n: 5, title: "Sa’ee", tag: "7 lengths", counter: "sai",
-      intro: "Seven lengths between Safa and Marwah, starting at Safa and finishing at Marwah.",
+      intro: "Start at Safa, finish at Marwah.",
       sections: [
         { h: "At Safa", steps: true, items: [
           { t: "Climb Safa and recite:", dua: "safaVerse" },
           { t: "Then say:", dua: "abdau" },
-          { t: "Face the Kaaba, raise your hands in dua (not as for prayer), and say this three times, making your own dua between each:", dua: "safaDhikr" }
+          { t: "Face the Kaaba, raise your hands and say this 3 times, with your own dua in between:", dua: "safaDhikr" }
         ]},
         { h: "Walking", steps: true, items: [
-          { t: "Safa to Marwah is 1 length. Marwah back to Safa is 2. You finish at Marwah after length 7." },
-          { t: "Jog lightly between the two green lights.", who: "b" },
+          { t: "Safa to Marwah is 1. Back to Safa is 2. You finish at Marwah on 7." },
+          { t: "Jog lightly between the green lights.", who: "b" },
           { t: "Walk normally between the green lights.", who: "s" },
-          { t: "Make any dua or dhikr. One supplication reported from a Companion is:", dua: "ibnMasud" },
-          { t: "At Marwah, face the Kaaba and repeat what you said at Safa, apart from the verse." }
+          { t: "Make any dua. One that some say:", dua: "ibnMasud" },
+          { t: "At Marwah, repeat what you said at Safa, without the verse." }
         ]},
         { h: "Good to know", more: true, items: [
-          { t: "Wudu is recommended for sa’ee but not required." },
-          { t: "A sister whose period begins after completing tawaf may perform sa’ee." }
+          { t: "Wudu is recommended, not required." },
+          { t: "Period started after tawaf? You can still do sa’ee.", who: "s" }
         ]}
       ]
     },
     {
       id: "hair", n: 6, title: "Cutting the hair", tag: "To finish",
-      intro: "The last step. Then your Umrah is complete.",
+      intro: "The last step.",
       sections: [
         { h: "How much", items: [
-          { t: "Shave the whole head, which is preferable, or shorten the hair throughout the whole head. According to the view followed here, no fixed length is set, but it must cover the whole head.", who: "b", more: "Hanafi minimum: a fingertip’s length from at least a quarter of the head." },
-          { t: "Shorten the ends of all the hair by about a fingertip’s length (about 1–2 cm), keeping your hair covered from non-mahram men. With layered hair, take from each layer; gathering it into one bunch can miss the shorter layers.", who: "s" },
-          { t: "Barbers are just outside the mosque near Marwah. Use a new blade.", who: "b" }
+          { t: "Shave your head (best), or shorten the hair all over it.", who: "b", more: "Hanafi minimum: a fingertip’s length from at least a quarter of the head." },
+          { t: "Cut about a fingertip’s length (1–2 cm) from the ends of all your hair, out of sight of non-mahram men.", who: "s", more: "Layered hair: take some from each layer." },
+          { t: "Barbers are near Marwah. Ask for a new blade.", who: "b" }
         ]},
         { h: "Your Umrah is complete. Alhamdulillah.", done: true, items: [
-          { t: "You are out of ihram, and everything that was not allowed in ihram is allowed again." },
-          { t: "Ask Allah to accept it from you:", dua: "acceptance" }
+          { t: "You are out of ihram. Everything is allowed again." },
+          { t: "Ask Allah to accept it:", dua: "acceptance" }
         ]}
       ]
     }
   ],
 
   mistakes: [
-    { h: "Passing the miqat without ihram", t: "On a UK flight, enter ihram before crossing the miqat, not at Jeddah. If you have passed it intending Umrah, go back to the miqat and enter ihram there. If you can’t go back, enter ihram straight away; according to the majority, a sacrifice in Makkah for its poor is then due. If you have already entered ihram after the miqat, ask a scholar whether going back removes the penalty. Simply wearing the cloths is not entering ihram." },
-    { h: "Keeping the shoulder bare outside tawaf", t: "Idtiba’ is only for this tawaf. Cover the shoulder again, including during prayer.", who: "b" },
-    { h: "Starting tawaf before the Black Stone line", t: "Start in line with the Black Stone: the brown line on the floor and the green light on the wall." },
-    { h: "Walking through al-Hijr", t: "Go around the outside of the semicircular wall. A circuit through it doesn’t count." },
-    { h: "Pushing to reach the Black Stone", t: "Never push or hurt people. Raising your right hand from a distance is enough." },
-    { h: "Kissing the Yemeni corner", t: "Touch it if easy, but don’t kiss it, and don’t gesture at it from a distance." },
-    { h: "Raml in all 7 circuits", t: "Raml is for brothers, in the first 3 circuits only. Sisters don’t do raml." },
-    { h: "Reading a “special dua for circuit 3”", t: "There is no set dua for each circuit. Your own sincere words are better." },
-    { h: "Starting sa’ee at Marwah", t: "Start at Safa. A round trip is 2 lengths, not 1." },
-    { h: "Sisters jogging between the green lights", t: "Only brothers jog lightly between the green lights.", who: "s" },
-    { h: "Cutting just a few strands", t: "This is not enough according to the view followed here, nor by the Hanafi quarter-of-the-head rule (some other schools accept less)." },
-    { h: "Filming yourself through the rites", t: "Put the phone away; this is worship. (Use this app before and between the rites, and the counter while you walk.)" }
+    { h: "Passing the miqat without ihram", t: "Enter ihram before the miqat, not at Jeddah. Missed it? Go back if you can; if not, ask a scholar." },
+    { h: "Shoulder bare outside tawaf", t: "Only for this tawaf. Cover it for prayer.", who: "b" },
+    { h: "Starting before the Black Stone", t: "Start at the brown line, by the green light." },
+    { h: "Walking through al-Hijr", t: "Stay outside the curved wall, or the circuit won’t count." },
+    { h: "Pushing to reach the Stone", t: "Never push. Raising your hand is enough." },
+    { h: "Kissing the Yemeni corner", t: "Touch it if easy. Don’t kiss or wave at it." },
+    { h: "Raml in all 7 circuits", t: "Brothers only, first 3 circuits only." },
+    { h: "A “special dua” for each circuit", t: "There isn’t one. Use your own words." },
+    { h: "Starting sa’ee at Marwah", t: "Start at Safa. There and back is 2 lengths." },
+    { h: "Jogging between the green lights", t: "Only brothers jog there.", who: "s" },
+    { h: "Cutting a few strands", t: "Not enough. Cut from all over the head." },
+    { h: "Filming the rites", t: "Put the phone away during worship." }
   ],
 
   packing: [
@@ -275,5 +274,46 @@ window.RQ = {
     { h: "Health", items: ["Your medicines, in their original packs", "Plasters and blister plasters", "Painkillers", "Rehydration sachets", "Unscented hand sanitiser", "A face mask for crowds"] },
     { h: "Worship", items: ["A pocket prayer mat", "A tasbih or counter", "Your list of duas"] },
     { h: "Practical", items: ["Power bank", "Refillable water bottle", "Drawstring bag for your shoes in the mosque", "Light foldable umbrella for the sun"] }
+  ],
+
+  /* Arabic help phrases: same text and recordings as rafaqah.com (Website\Arabic phrases, 19 Nov 2026).
+     Recordings: audio\ph-<id>.mp3 (ElevenLabs, checked back with Arabic speech-to-text; not yet checked by a native speaker). */
+  phraseGroups: ["Lost or need help", "In the Haram", "Health", "Lost property", "Everyday"],
+  phrases: [
+    { id: "help", g: 0, en: "Please help me.", ar: "سَاعِدْنِي مِنْ فَضْلِك", say: "sa-'id-ni min fad-lak" },
+    { id: "lost", g: 0, en: "I am lost.", ar: "لَقَدْ ضَلَلْتُ الطَّرِيق", say: "la-qad da-lal-tu at-ta-reeq" },
+    { id: "group", g: 0, en: "I have lost my group.", ar: "فَقَدْتُ مَجْمُوعَتِي", say: "fa-qad-tu maj-moo-'a-tee", card: "leader" },
+    { id: "hotel", g: 0, en: "Please take me to this hotel.", ar: "خُذْنِي إِلَى هٰذَا الْفُنْدُق مِنْ فَضْلِك", say: "khudh-nee i-la ha-dhal fun-duq min fad-lak", card: "hotel" },
+    { id: "number", g: 0, en: "Please call this number.", ar: "اِتَّصِلْ بِهٰذَا الرَّقْم مِنْ فَضْلِك", say: "it-ta-sil bi-ha-dhar raqm min fad-lak", card: "leader" },
+    { id: "gate", g: 1, en: "Where is this gate?", ar: "أَيْنَ هٰذَا الْبَاب؟", say: "ay-na ha-dhal baab?", card: "gate" },
+    { id: "toilet", g: 1, en: "Where is the toilet?", ar: "أَيْنَ دَوْرَةُ الْمِيَاه؟", say: "ay-na daw-ra-tul mi-yaah?" },
+    { id: "wudu", g: 1, en: "Where can I make wudu?", ar: "أَيْنَ أَمَاكِنُ الْوُضُوء؟", say: "ay-na a-ma-ki-nul wu-doo'?" },
+    { id: "sisters", g: 1, en: "Where is the women’s prayer area?", ar: "أَيْنَ مُصَلَّى النِّسَاء؟", say: "ay-na mu-sal-lan ni-saa'?" },
+    { id: "masa", g: 1, en: "Where is the Mas’a (Safa and Marwah)?", ar: "أَيْنَ الْمَسْعَى؟", say: "ay-nal mas-'a?" },
+    { id: "doctor", g: 2, en: "I need a doctor.", ar: "أَحْتَاجُ إِلَى طَبِيب", say: "ah-taa-ju i-la ta-beeb" },
+    { id: "ambulance", g: 2, en: "Please call an ambulance.", ar: "اُطْلُبِ الْإِسْعَاف مِنْ فَضْلِك", say: "ut-lu-bil is-'aaf min fad-lak" },
+    { id: "diabetes", g: 2, en: "I have diabetes.", ar: "عِنْدِي مَرَضُ السُّكَّرِي", say: "'in-dee ma-ra-dus suk-ka-ree" },
+    { id: "pharmacy", g: 2, en: "Where is the nearest pharmacy?", ar: "أَيْنَ أَقْرَبُ صَيْدَلِيَّة؟", say: "ay-na aq-ra-bu say-da-liy-ya?" },
+    { id: "bag", g: 3, en: "I have lost my bag.", ar: "فَقَدْتُ حَقِيبَتِي", say: "fa-qad-tu ha-qee-ba-tee" },
+    { id: "property", g: 3, en: "Where is lost property?", ar: "أَيْنَ مَكْتَبُ الْمَفْقُودَات؟", say: "ay-na mak-ta-bul maf-qoo-daat?" },
+    { id: "noarabic", g: 4, en: "I don’t speak Arabic.", ar: "لَا أَتَكَلَّمُ الْعَرَبِيَّة", say: "laa a-ta-kal-la-mul 'a-ra-biy-ya" },
+    { id: "english", g: 4, en: "Do you speak English?", ar: "هَلْ تَتَكَلَّمُ الْإِنْجْلِيزِيَّة؟", say: "hal ta-ta-kal-la-mul in-glee-ziy-ya?" },
+    { id: "taxi", g: 4, en: "How much to the Haram?", ar: "بِكَمْ إِلَى الْحَرَم؟", say: "bi-kam i-lal ha-ram?" },
+    { id: "thanks", g: 4, en: "Thank you, may Allah reward you.", ar: "شُكْرًا، جَزَاكَ اللّٰهُ خَيْرًا", say: "shuk-ran, ja-zaa-kal-laa-hu khay-ran" }
+  ],
+
+  /* How-to videos: the same files as rafaqah.com/pages/videos (Shopify video CDN). They stream, so they need a signal. */
+  videos: [
+    { id: "umrah-step-by-step", title: "Umrah, step by step", len: "53 sec", art: "journey", src: "https://cdn.shopify.com/videos/c/vp/4210de46cf6645f4a1fb374571d1c8a0/4210de46cf6645f4a1fb374571d1c8a0.HD-720p-1.6Mbps-102884274.mp4" },
+    { id: "ihram", title: "How to wear ihram", len: "1 min", art: "ihram", who: "b", src: "https://cdn.shopify.com/videos/c/vp/ffa9d3c00c604b2ebffc6def80528980/ffa9d3c00c604b2ebffc6def80528980.HD-720p-1.6Mbps-102242467.mp4" },
+    { id: "tie-ihram", title: "Ways to tie ihram", len: "47 sec", art: "prepare", who: "b", src: "https://cdn.shopify.com/videos/c/vp/980af65837c74b9c80191c5077260400/980af65837c74b9c80191c5077260400.HD-720p-1.6Mbps-102870681.mp4" },
+    { id: "sisters-first-umrah", title: "Sisters: your first Umrah", len: "1 min", art: "welcome", who: "s", src: "https://cdn.shopify.com/videos/c/vp/24bdcae9a9024d888223066bcb5553ab/24bdcae9a9024d888223066bcb5553ab.HD-720p-1.6Mbps-102874022.mp4" },
+    { id: "what-not-to-do-in-ihram", title: "What not to do in ihram", len: "50 sec", art: "mistakes", src: "https://cdn.shopify.com/videos/c/vp/52f4c41e5b2d4c5097299d3aa9afa577/52f4c41e5b2d4c5097299d3aa9afa577.HD-720p-1.6Mbps-102874024.mp4" },
+    { id: "duas-before-umrah", title: "6 duas to learn first", len: "1 min 8", art: "duas", src: "https://cdn.shopify.com/videos/c/vp/b2cceae7f5b344f3a15f7e12107b55b8/b2cceae7f5b344f3a15f7e12107b55b8.HD-720p-1.6Mbps-102874027.mp4" },
+    { id: "first-day-in-makkah", title: "Your first day in Makkah", len: "51 sec", art: "arrive", src: "https://cdn.shopify.com/videos/c/vp/00473654a27a4a2ab93a2f6c2b263c9b/00473654a27a4a2ab93a2f6c2b263c9b.HD-720p-1.6Mbps-102874026.mp4" },
+    { id: "tawaf-and-saee", title: "Tawaf and sa’ee", len: "1 min 11", art: "tawaf", src: "https://cdn.shopify.com/videos/c/vp/009c58ca289d40cabfd5c36f24f12b54/009c58ca289d40cabfd5c36f24f12b54.HD-720p-1.6Mbps-102884273.mp4" },
+    { id: "cutting-the-hair", title: "Cutting the hair", len: "52 sec", art: "hair", src: "https://cdn.shopify.com/videos/c/vp/424392e1b1d04b6191f45d8236a8aef4/424392e1b1d04b6191f45d8236a8aef4.HD-720p-1.6Mbps-102874025.mp4" },
+    { id: "packing", title: "Packing and your emergency card", len: "57 sec", art: "packing", src: "https://cdn.shopify.com/videos/c/vp/7260837ababf445ca76e6d8edd3619f7/7260837ababf445ca76e6d8edd3619f7.HD-720p-1.6Mbps-102870680.mp4" },
+    { id: "your-kit", title: "What’s in your Rafaqah kit", len: "44 sec", art: "more", src: "https://cdn.shopify.com/videos/c/vp/cab31adb6faf443c9515c954a10318ef/cab31adb6faf443c9515c954a10318ef.HD-720p-1.6Mbps-102407952.mp4" }
   ]
 };
