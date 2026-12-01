@@ -600,7 +600,7 @@
     ]
   };
   const guide = os => `<ol class="shots">${GUIDE[os].map(([cap, screen], i) => `<li class="shot rv"><p class="shot-cap"><span class="n">${i + 1}</span><span>${cap}</span></p>
-      ${/\.webp$/.test(screen) ? `<div class="mock mock--real"><img class="m-real" src="${screen}" alt="" width="600" height="1298" loading="lazy" decoding="async"></div>`
+      ${/\.webp$/.test(screen) ? `<div class="mock mock--real"><img class="m-real" src="${screen}" alt="" loading="lazy" decoding="async"></div>`
         : `<div class="mock mock--${os}"><div class="m-screen">${screen}</div></div>`}</li>`).join('')}</ol>`;
   function install() {
     if (standalone || justInstalled) return `${hero('welcome', 'short')}<section class="intro"><p class="kicker">Free app</p><h1>Rafaqah is on<em>your home screen</em></h1></section>
