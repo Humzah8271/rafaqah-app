@@ -608,17 +608,37 @@
       <a class="btn btn-gold btn-block" href="#/">Open the app <span class="arr">→</span></a></div></div>`;
     /* Simple on purpose (Humzah, 2 Dec): title, phone switch, a short silent video, then the same steps as pictures. */
     const os = instOS;
-    const one = installEvent ? `<button class="btn btn-gold btn-block inst-big" data-install>${ICON.addsq} Add to home screen</button><p class="inst-or">Or watch how:</p>` : '';
     const desk = !isIOS && !isAndroid ? `<div class="inst-desk"><img class="inst-qr" src="promo/app-qr.svg" alt="QR code for app.rafaqah.com" width="160" height="160"><p>On a computer? Scan this with your phone’s camera first.</p></div>` : '';
     return `<section class="intro" style="margin-top:0"><p class="kicker">Free app</p><h1>Add Rafaqah<em>to your home screen</em></h1></section>
       <div class="page inst">${desk}
+        <button class="btn btn-gold btn-block inst-big" data-a2hs>${ICON.addsq} Add to Home Screen</button>
+        <p class="inst-or">Not sure how? Watch:</p>
         <div class="seg-ctl inst-os" role="group" aria-label="Phone">${[['ios', 'iPhone'], ['android', 'Android']].map(([k, l]) => `<button data-inst-os="${k}" aria-pressed="${os === k}">${l}</button>`).join('')}</div>
-        ${one}
         <video class="inst-vid" src="guide/${os}.mp4" poster="guide/${os}-poster.webp" autoplay muted loop playsinline controls preload="metadata" aria-label="How to add Rafaqah to your ${os === 'ios' ? 'iPhone' : 'Android'} home screen"></video>
-        <p class="inst-or">Or follow the pictures:</p>
-        ${guide(os)}
-        ${os === 'ios' && isIOS && !iosSafari ? '<p class="small muted" style="margin-top:18px">Using Chrome on iPhone? Tap Share at the top, then Add to Home Screen. It’s easiest in Safari.</p>' : ''}
+        <details class="inst-pics"><summary>Show the steps as pictures</summary>${guide(os)}</details>
       </div>`;
+  }
+
+  /* The gold "Add to Home Screen" button. Android: the phone's own install box. iPhone: Apple lets no page open
+     Safari's menus, so we bring Safari's bar back into view (scroll to the top) and point at the exact button. */
+  const safariVer = +((UA.match(/Version\/(\d+)/) || [])[1] || 0);
+  function addToHome() {
+    if (installEvent) { installEvent.prompt(); installEvent.userChoice.finally(() => { installEvent = null; render(); }); return; }
+    let where, steps;
+    if (isIOS && iosSafari && safariVer >= 26) { where = 'br'; steps = ['Tap <b>⋯</b> down here', 'Tap <b>Share</b>, then <b>View More</b>', 'Tap <b>Add to Home Screen</b>, then <b>Add</b>']; }
+    else if (isIOS && iosSafari) { where = 'bc'; steps = ['Tap <b>Share</b> down here', 'Tap <b>Add to Home Screen</b>', 'Tap <b>Add</b>']; }
+    else if (isIOS) { where = 'tr'; steps = ['Tap <b>Share</b> up here', 'Tap <b>Add to Home Screen</b>', 'Tap <b>Add</b>']; }
+    else if (isAndroid) { where = 'tr'; steps = ['Tap <b>⋮</b> up here', 'Tap <b>Install app</b>', 'Tap <b>Install</b>']; }
+    else { const q = view.querySelector('.inst-desk'); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Open this on your phone to add it.'); return; }
+    window.scrollTo(0, 0);   // Safari shows its bar again at the top of the page
+    const el = document.createElement('div');
+    el.className = `ptr ptr--${where}`; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'How to add Rafaqah to your Home Screen');
+    el.innerHTML = `<div class="ptr-card"><ol>${steps.map((s, i) => `<li><span class="n">${i + 1}</span><span>${s}</span></li>`).join('')}</ol>
+      <button class="btn btn-gold btn-block" type="button">Got it</button></div>
+      <svg class="ptr-arrow" viewBox="0 0 48 64" aria-hidden="true"><path d="M24 4v44M8 34l16 18 16-18" fill="none" stroke="#E9CF8F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    el.addEventListener('click', () => { el.remove(); document.body.classList.remove('ptr-open'); });
+    document.body.classList.add('ptr-open');   // hide the app's own bars so the arrow can only mean the phone's button
+    document.body.appendChild(el); protect(el);
   }
 
   function more() {
@@ -930,6 +950,7 @@
     else if ('reqReset' in d) { S.requests.forEach(r => { r.d = false; }); save(); render(); }
     else if (d.vid) videoSheet(d.vid);
     else if (d.instOs) { instOS = d.instOs; render(); }
+    else if ('a2hs' in d) addToHome();
     else if ('langOpen' in d) langSheet();
   });
   view.addEventListener('change', e => {
@@ -987,6 +1008,7 @@
   window.addEventListener('appinstalled', () => { installEvent = null; justInstalled = true; toast('Added to your home screen.'); render(); });
   document.getElementById('instBar').addEventListener('click', e => {
     if (e.target.closest('[data-inst-hide]')) { e.preventDefault(); S.instHide = Date.now() + 3 * 864e5; save(); render(); }
+    else if (e.target.closest('a')) { e.preventDefault(); addToHome(); }   // the bar is the same one-step button
   });
   window.addEventListener('hashchange', () => { closeShow(); closeSheet(); render(); });
   window.addEventListener('storage', e => { if (e.key === KEY) { Object.assign(S, load()); render(); } });
