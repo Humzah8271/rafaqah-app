@@ -606,15 +606,17 @@
     if (standalone || justInstalled) return `${hero('welcome', 'short')}<section class="intro"><p class="kicker">Free app</p><h1>Rafaqah is on<em>your home screen</em></h1></section>
       <div class="page inst"><div class="inst-done"><span class="inst-tick">${ICON.tick}</span><p>Open it from your home screen any time. It works with no signal.</p>
       <a class="btn btn-gold btn-block" href="#/">Open the app <span class="arr">→</span></a></div></div>`;
+    /* Simple on purpose (Humzah, 2 Dec): title, phone switch, a short silent video, then the same steps as pictures. */
     const os = instOS;
-    const one = installEvent ? `<button class="btn btn-gold btn-block inst-big" data-install>${ICON.addsq} Add to home screen</button><p class="inst-or">Or follow the pictures:</p>` : '';
+    const one = installEvent ? `<button class="btn btn-gold btn-block inst-big" data-install>${ICON.addsq} Add to home screen</button><p class="inst-or">Or watch how:</p>` : '';
     const desk = !isIOS && !isAndroid ? `<div class="inst-desk"><img class="inst-qr" src="promo/app-qr.svg" alt="QR code for app.rafaqah.com" width="160" height="160"><p>On a computer? Scan this with your phone’s camera first.</p></div>` : '';
-    return `${hero('welcome', 'short')}
-      <section class="intro"><p class="kicker">Free app</p><h1>Add Rafaqah<em>to your home screen</em></h1>
-        <p class="lede">A few quick taps. Then it opens like any app, even with no signal.</p></section>
+    return `<section class="intro" style="margin-top:0"><p class="kicker">Free app</p><h1>Add Rafaqah<em>to your home screen</em></h1></section>
       <div class="page inst">${desk}
         <div class="seg-ctl inst-os" role="group" aria-label="Phone">${[['ios', 'iPhone'], ['android', 'Android']].map(([k, l]) => `<button data-inst-os="${k}" aria-pressed="${os === k}">${l}</button>`).join('')}</div>
-        ${one}${guide(os)}
+        ${one}
+        <video class="inst-vid" src="guide/${os}.mp4" poster="guide/${os}-poster.webp" autoplay muted loop playsinline controls preload="metadata" aria-label="How to add Rafaqah to your ${os === 'ios' ? 'iPhone' : 'Android'} home screen"></video>
+        <p class="inst-or">Or follow the pictures:</p>
+        ${guide(os)}
         ${os === 'ios' && isIOS && !iosSafari ? '<p class="small muted" style="margin-top:18px">Using Chrome on iPhone? Tap Share at the top, then Add to Home Screen. It’s easiest in Safari.</p>' : ''}
       </div>`;
   }

@@ -1,6 +1,6 @@
 /* Rafaqah app: saves every file on the phone so it opens without a signal.
    When you change any file, raise the number in CACHE (v1 -> v2) so phones pick up the new version. */
-const CACHE = 'rafaqah-app-v11';
+const CACHE = 'rafaqah-app-v12';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'content.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
@@ -25,7 +25,8 @@ self.addEventListener('activate', e => {
 /* Saved copy first (instant, works offline), then quietly refresh it from the internet for next time. */
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== 'GET' || u.origin !== self.location.origin || u.pathname.endsWith('.mp4')) return;   // videos stream straight from the internet (Safari needs that)
   e.respondWith(caches.open(CACHE).then(async cache => {
     const hit = await cache.match(req, { ignoreSearch: true });
     const fresh = fetch(req).then(res => { if (res && res.ok && res.type === 'basic' && hit) cache.put(req, res.clone()); return res; }).catch(() => undefined);
