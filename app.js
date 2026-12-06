@@ -93,12 +93,6 @@
   const countLabel = kind => { const n = S[kind].length; return n === 0 ? 'Not started' : n >= 7 ? 'Complete' : `${n} of 7 ${kind === 'tawaf' ? 'circuits' : 'lengths'}`; };
   const packTotal = () => { let t = 0, d = 0; C.packing.forEach((g, gi) => { if (!shows(g.who)) return; g.items.forEach((_, ii) => { t++; if (S.pack[gi + '.' + ii]) d++; }); }); return [d, t]; };
   const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
-  function dates() {
-    const d = new Date(), g = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    let h = '';
-    try { const f = new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }); if (/islamic/.test(f.resolvedOptions().calendar)) h = f.format(d); } catch (e) {}
-    return [g, h];
-  }
   const sha256 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
 
   /* small pieces of decoration */
@@ -121,13 +115,15 @@
   };
   const UA = navigator.userAgent, isAndroid = /android/i.test(UA), iosSafari = isIOS && !/crios|fxios|edgios|opios|gsa\//i.test(UA);
 
+  /* "More": a tap-to-open box for the longer explanation, closed to start with (Humzah, 6 Dec: short and sweet) */
+  const moreBox = (text, cls = '', label = 'More') => `<details class="inline ${cls}"><summary>${esc(label)}</summary><p>${esc(text)}</p></details>`;
   function duaCard(id, opts = {}) {
     const d = C.duas[id]; if (!d) return '';
     const body = `<p class="ar" lang="ar" dir="rtl">${esc(d.ar)}</p>
       ${!d.quran && d.tr && S.translit ? `<p class="tr">${esc(d.tr)}</p>` : ''}
       <p class="en">“${esc(d.en)}”</p>
       ${d.ref || d.src ? `<p class="src">${esc(d.ref || d.src)}</p>` : ''}
-      ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}`;
+      ${d.note ? moreBox(d.note, 'note') : ''}`;
     if (opts.full) return `<article class="dua dua-card rv">${star('orn-top')}<h3>${esc(d.title)}</h3><p class="when">${esc(d.when)}</p>${body}
       <a class="bigger" href="#/dua/${id}">Read it large</a></article>`;
     return `<div class="dua">${body}</div>`;
@@ -165,16 +161,24 @@
   function ptInner() {
     const n = saudiNow(), now = n.getUTCHours() * 60 + n.getUTCMinutes();
     const t = prayerTimes(S.city, n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate());
-    let next = PRAYERS.find(([k]) => t[k] > now), mins;
-    if (next) mins = t[next[0]] - now;
-    else { const tm = new Date(n.getTime() + 864e5), t2 = prayerTimes(S.city, tm.getUTCFullYear(), tm.getUTCMonth() + 1, tm.getUTCDate()); next = PRAYERS[0]; mins = t2.fajr + 1440 - now; }
+    let next = PRAYERS.find(([k]) => t[k] > now), mins, nt;
+    if (next) { nt = t[next[0]]; mins = nt - now; }
+    else { const tm = new Date(n.getTime() + 864e5), t2 = prayerTimes(S.city, tm.getUTCFullYear(), tm.getUTCMonth() + 1, tm.getUTCDate()); next = PRAYERS[0]; nt = t2.fajr; mins = t2.fajr + 1440 - now; }
     const left = mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
-    return `<div class="pt-top"><p class="kicker">Prayer times</p><div class="pt-city" role="group" aria-label="City">${Object.entries(CITIES).map(([k, c]) => `<button data-city="${k}" aria-pressed="${S.city === k}">${c.name}</button>`).join('')}</div></div>
-      <p class="pt-next"><span>Next</span> <b>${next[1]}</b> <span>in ${left}</span></p>
-      <ol class="pt-list">${PRAYERS.map(([k, l]) => `<li class="${k === next[0] ? 'next' : t[k] <= now ? 'past' : ''}"><span>${l}</span><b>${hm(t[k])}</b></li>`).join('')}</ol>
-      <p class="pt-foot">${CITIES[S.city].name} time ${hm(now)} · approximate, follow the adhan</p>`;
+    /* Short on purpose (6 Dec): just the next prayer. The city switch and all five times open with a tap. */
+    return `<p class="kicker">Next prayer · ${CITIES[S.city].name}</p>
+      <p class="pt-next"><b>${next[1]}</b><span class="pt-at">${hm(nt)}</span><span class="pt-in">in ${left}</span></p>
+      <details class="pt-more"><summary>All prayer times</summary>
+        <div class="pt-city" role="group" aria-label="City">${Object.entries(CITIES).map(([k, c]) => `<button data-city="${k}" aria-pressed="${S.city === k}">${c.name}</button>`).join('')}</div>
+        <ol class="pt-list">${PRAYERS.map(([k, l]) => `<li class="${k === next[0] ? 'next' : t[k] <= now ? 'past' : ''}"><span>${l}</span><b>${hm(t[k])}</b></li>`).join('')}</ol>
+        <p class="pt-foot">${CITIES[S.city].name} time ${hm(now)} · approximate, follow the adhan</p></details>`;
   }
-  setInterval(() => { const el = view.querySelector('[data-pt]'); if (el) { el.innerHTML = ptInner(); protect(el); } }, 30000);
+  function paintPt(keepOpen) {   // redraw the prayer card; an open list stays open
+    const el = view.querySelector('[data-pt]'); if (!el) return;
+    const open = keepOpen || !!el.querySelector('details[open]');
+    el.innerHTML = ptInner(); if (open) el.querySelector('details').open = true; protect(el);
+  }
+  setInterval(() => paintPt(false), 30000);
 
   /* ---------- drawings ---------- */
   const GOLD_DEFS = '<defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E6BC"/><stop offset=".55" stop-color="#CBAA68"/><stop offset="1" stop-color="#A9874B"/></linearGradient></defs>';
@@ -245,7 +249,6 @@
     const doneCount = C.stages.filter(s => S.stages[s.id]).length;
     const live = ['tawaf', 'sai'].find(k => S[k].length > 0 && S[k].length < 7);
     const [pd, pt] = packTotal();
-    const [greg, hij] = dates();
     const starsRow = `<div class="stars" aria-label="${doneCount} of ${C.stages.length} steps done">${C.stages.map(s => `<i class="${S.stages[s.id] ? 'on' : next && s.id === next.id ? 'here' : ''}"></i>`).join('')}<span>${doneCount} of ${C.stages.length} steps</span></div>`;
     let head;
     if (!next) head = `<p class="kicker">All six steps</p><h1>Umrah complete.<em>Alhamdulillah.</em></h1><p class="lede">May Allah accept it from you.</p>`;
@@ -254,30 +257,25 @@
     const cta = next
       ? `<a class="btn btn-gold" href="#/step/${next.id}">${doneCount === 0 ? 'Begin' : 'Continue'} <span class="arr">→</span></a>`
       : `<a class="btn btn-gold" href="#/dua/acceptance">A dua for acceptance <span class="arr">→</span></a>`;
+    /* Four big tiles, not eight (6 Dec). Videos, dua list and mistakes are on the Steps tab and in More. */
     const cards = [
-      ['#/tawaf', 'tawaf', 'Counter', 'Tawaf', countLabel('tawaf')],
-      ['#/sai', 'sai', 'Counter', 'Sa’ee', countLabel('sai')],
-      ['#/help', 'phrases', 'Help', 'Speak Arabic', 'Translate and phrases'],
-      ['#/videos', 'journey', 'Videos', 'How-to videos', `${C.videos.filter(v => shows(v.who)).length} short films`],
-      ['#/duas', 'duas', 'Duas', 'What to say', `${C.duaOrder.length} duas`],
-      ['#/requests', 'complete', 'Dua list', 'Remember them', S.requests.length ? `${S.requests.length} on your list` : 'Names to pray for'],
-      ['#/packing', 'packing', 'Packing', 'Packing list', S.unlock.pack ? `${pd} of ${pt} packed` : 'Unlock with your code'],
-      ['#/mistakes', 'mistakes', 'Guidance', 'Mistakes to avoid', 'Read before you go']
+      ['#/counter', 'tawaf', 'Counter', live ? `${S[live].length} of 7 counted` : 'Tawaf and sa’ee'],
+      ['#/duas', 'duas', 'Duas', 'What to say'],
+      ['#/help', 'phrases', 'Speak Arabic', 'Phrases and translate'],
+      ['#/packing', 'packing', 'Packing list', S.unlock.pack ? `${pd} of ${pt} packed` : 'Unlock with your code']
     ];
     const pool = ['talbiyah', 'yemeni', 'acceptance', 'travel', 'enterMosque', 'ibnMasud', 'leaveMosque', 'intention', 'blackStone'];
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
     const tid = pool[day % pool.length], td = C.duas[tid];
     return `${hero(!next ? 'complete' : doneCount === 0 ? 'welcome' : next.id)}
       <section class="intro">${head}${starsRow}
-        <div class="actions">${cta}<a class="btn" href="#/steps">All six steps</a></div>
-        <div class="meta"><span>${esc(greg)}</span>${hij ? `<span>${esc(hij)}</span>` : ''}</div>
+        <div class="actions">${cta}</div>
       </section>
       ${live ? `<a class="resume rv" href="#/${live}"><span class="pulse"></span><span><b>Your ${live === 'tawaf' ? 'tawaf' : 'sa’ee'} is in progress</b><small>${S[live].length} of 7 counted · tap to carry on</small></span><span class="arr">→</span></a>` : ''}
       <section class="pt rv" data-pt>${ptInner()}</section>
       ${orn()}
       <div class="sh rv"><p class="kicker">Here for every step</p><h2>Your<em>companions</em></h2></div>
-      <div class="rail rv" role="list">${cards.map(([h, a, tag, t, s]) => `<a role="listitem" href="${h}">${pic(a)}<span class="tag">${tag}</span><span class="cap"><b>${esc(t)}</b><small>${esc(s)}<i>→</i></small></span></a>`).join('')}</div>
-      <div class="rail-hint" aria-hidden="true">${cards.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+      <div class="duo tiles rv">${cards.map(([h, a, t, s]) => `<a href="${h}">${pic(a)}<span class="cap"><b>${esc(t)}</b><small>${esc(s)}</small></span></a>`).join('')}</div>
       ${orn()}
       <section class="today rv"><p class="kicker">Today’s dua</p><h3>${esc(td.title)}</h3>
         <p class="ar" lang="ar" dir="rtl">${esc(td.ar)}</p>${!td.quran && td.tr && S.translit ? `<p class="tr">${esc(td.tr)}</p>` : ''}
@@ -310,8 +308,8 @@
     const key = `${st.id}.${si}.${ii}`;
     const text = pill(it.who) + esc(it.t);
     return `<li>${sec.todo ? `<label class="check"><input type="checkbox" data-tick="${key}"${S.ticks[key] ? ' checked' : ''}><span>${text}</span></label>` : `<span>${text}</span>`}
-      ${it.more ? `<details class="inline"><summary>More detail</summary><p>${esc(it.more)}</p></details>` : ''}
-      ${it.dua ? duaCard(it.dua) : ''}
+      ${it.more ? moreBox(it.more) : ''}
+      ${it.dua ? (it.duaMore ? `<details class="inline"><summary>Show the dua</summary>${duaCard(it.dua)}</details>` : duaCard(it.dua)) : ''}
       ${it.link ? `<p class="link-btn"><a class="btn" href="${it.link}">${esc(it.linkText)} <span class="arr">→</span></a></p>` : ''}</li>`;
   }
 
@@ -395,26 +393,31 @@
     const c = n + 1;
     if (kind === 'tawaf') {
       const lost = stageById('tawaf').sections.find(s => s.h === 'Lost count?').items[0].t;
+      /* Only what this circuit needs; the rest opens with "More tips" (6 Dec). */
       return `<section class="sec">${secH(two(c), n === 0 ? 'Before you begin' : `In circuit ${c}`)}<ul class="list">
-        ${n === 0 ? li('Right shoulder uncovered (idtiba’) for this tawaf only.', 'b') + li('Start at the Black Stone line (brown line, green light). Touch it if easy, or raise your right hand and say:', null, 'blackStone') : ''}
-        ${li(c <= 3 ? 'Raml this circuit: brisk, short steps, if the crowd allows.' : 'Walk normally (raml is only for the first 3).', 'b')}
+        ${n === 0 ? li('Right shoulder uncovered (idtiba’) for this tawaf only.', 'b') + li('Start at the Black Stone. Touch it if easy, or raise your right hand and say:', null, 'blackStone') : ''}
+        ${c <= 3 ? li('Walk briskly this circuit (raml), if the crowd allows.', 'b') : ''}
         ${li('Kaaba on your left. Stay outside the curved wall (al-Hijr).')}
-        ${li('Yemeni corner: touch it if easy. Don’t kiss or wave at it.')}
         ${li('Between the Yemeni corner and the Black Stone:', null, 'yemeni')}
         ${li(`At the Black Stone: raise your right hand, say Allāhu akbar, then tap${c === 7 ? '. Tawaf done.' : '.'}`)}
+      </ul><details class="more-sec tips"><summary>More tips</summary><ul class="list">
+        ${n === 0 ? li('The Black Stone corner has a green light on the wall and a brown line on the floor.') : ''}
+        ${c > 3 ? li('Walk normally now. Raml is only for the first 3 circuits.', 'b') : ''}
+        ${li('Yemeni corner: touch it if easy. Don’t kiss or wave at it.')}
         ${li('No set dua per circuit. Use your own words.')}
-      </ul><details class="inline"><summary>Lost count?</summary><p>${esc(lost)}</p></details></section>`;
+        ${li(`Lost count? ${lost}`)}
+      </ul></details></section>`;
     }
     const to = c % 2 === 1 ? 'Marwah' : 'Safa';
-    const safaFirst = n === 0 ? `<details class="more-sec" open><summary>At Safa, before you set off</summary><ul class="list steps">
+    /* Before length 1 the Safa duas are what you need right now, so they stay open as plain steps. */
+    const safaFirst = n === 0 ? `<section class="sec">${secH('00', 'At Safa<em>before you set off</em>')}<ul class="list steps">
         ${li('Climb Safa and recite:', null, 'safaVerse')}${li('Then say:', null, 'abdau')}
-        ${li('Face the Kaaba, raise your hands and say this 3 times, with your own dua in between:', null, 'safaDhikr')}</ul></details>${orn()}` : '';
+        ${li('Face the Kaaba, raise your hands and say this 3 times:', null, 'safaDhikr')}</ul></section>${orn()}` : '';
     return `${safaFirst}<section class="sec">${secH(two(c), `Length ${c}<em>${c % 2 === 1 ? 'Safa to Marwah' : 'Marwah to Safa'}</em>`)}<ul class="list">
         ${li('Jog lightly between the green lights.', 'b')}${li('Walk normally between the green lights.', 's')}
-        ${li('Make any dua or dhikr.')}
         ${c < 7 ? li(`At ${to}: face the Kaaba, repeat the dhikr and make dua. Then tap.`) : li('Last length. Tap at Marwah to finish.')}
-      </ul><details class="inline"><summary>A dua some say during sa’ee</summary>${duaCard('ibnMasud')}</details>
-      <details class="inline"><summary>The dhikr for Safa and Marwah</summary>${duaCard('safaDhikr')}</details></section>`;
+      </ul>${n === 0 || c >= 7 ? '' : `<details class="more-sec tips"><summary>The dhikr at ${to}</summary>${duaCard('safaDhikr')}</details>`}
+      <details class="more-sec tips"><summary>Duas on the way</summary><p class="tip-p">Make any dua or dhikr. One that some say:</p>${duaCard('ibnMasud')}</details></section>`;
   }
   function afterHtml(kind) {
     if (kind === 'tawaf') {
@@ -431,8 +434,9 @@
       <section class="intro"><p class="kicker">Duas</p><h1>What to say,<em>and when</em></h1>
         <p class="lede">In the order you’ll need them.</p></section>
       ${orn()}
-      <div class="group rv" style="margin-bottom:26px"><label class="item switch"><span>Show English letters<small>Never shown for Quran verses.</small></span><input type="checkbox" data-translit${S.translit ? ' checked' : ''}></label></div>
-      <div class="dua-list">${C.duaOrder.map(id => duaCard(id, { full: true })).join('')}</div>${signoff()}`;
+      <ol class="dlist">${C.duaOrder.map((id, i) => { const d = C.duas[id];   /* a short list; each dua opens on its own page (6 Dec) */
+        return `<li class="rv"><a href="#/dua/${id}"><span class="no">${two(i + 1)}</span><span class="txt"><b>${esc(d.title)}</b><small>${esc(d.when)}</small></span><span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ol>
+      ${signoff()}`;
   }
   function duaOne(id) {
     const d = C.duas[id]; if (!d) return null;
@@ -443,7 +447,8 @@
         ${!d.quran && d.tr && S.translit ? `<p class="tr">${esc(d.tr)}</p>` : ''}
         <p class="en">“${esc(d.en)}”</p>
         ${d.ref || d.src ? `<p class="src">${esc(d.ref || d.src)}</p>` : ''}
-        ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</article>
+        ${d.note ? moreBox(d.note, 'note') : ''}</article>
+      ${!d.quran && d.tr ? `<div class="group" style="margin-top:22px"><label class="item switch"><span>Show English letters<small>Never shown for Quran verses.</small></span><input type="checkbox" data-translit${S.translit ? ' checked' : ''}></label></div>` : ''}
       ${i >= 0 ? `<div class="row pad" style="margin-top:22px">${prev ? `<a class="btn" href="#/dua/${prev}">‹ Previous</a>` : ''}${nx ? `<a class="btn" href="#/dua/${nx}">Next dua <span class="arr">→</span></a>` : ''}</div>` : ''}
       <p class="disclaimer">${esc(C.disclaimer)}</p>`;
   }
@@ -515,7 +520,7 @@
           ${SR ? `<button class="tx-mic" type="button" data-tx-mic aria-label="Speak instead of typing">${ICON.mic}</button>` : ''}</div>
         <div class="tx-out" data-tx-out aria-live="polite">${txOutHtml()}</div>
         <div class="tx-btns"><button class="btn btn-gold" type="button" data-tx-show${txOut ? '' : ' disabled'}>Show it large</button><button class="btn" type="button" data-tx-speak${txOut ? '' : ' disabled'}>${ICON.play} Play</button></div>
-        <p class="tx-foot">Uses Google Translate, so it needs a signal.</p>
+        <p class="tx-foot">Needs a signal.</p>
       </section>
       ${orn()}
       <div class="sh rv"><p class="kicker">Works without a signal</p><h2>Arabic<em>phrases</em></h2></div>
@@ -523,7 +528,7 @@
       <ul class="phs">${list.map(p => `<li class="ph rv" data-ph="${p.id}"><p class="ph-en">${esc(p.en)}</p><p class="ph-ar" lang="ar" dir="rtl">${esc(p.ar)}</p><p class="ph-say">${esc(p.say)}</p>
         <div class="ph-btns"><button class="btn btn-gold btn-sm" type="button" data-ph-play="${p.id}" aria-pressed="false">${ICON.play}<span>Play</span></button><button class="btn btn-sm" type="button" data-ph-show="${p.id}">Show</button></div></li>`).join('')}</ul>
       ${orn()}
-      <a class="mycard rv" href="#/card"><span class="mc-ico">${ICON.card}</span><span><b>My card</b><small>${hasCard ? 'Hotel, group and emergency details, ready to show' : 'Save your hotel, group leader and meeting gate'}</small></span><span class="arr">→</span></a>
+      <a class="mycard rv" href="#/card"><span class="mc-ico">${ICON.card}</span><span><b>My card</b><small>${hasCard ? 'Ready to show' : 'Your hotel and group, if you get lost'}</small></span><span class="arr">→</span></a>
       ${signoff()}`;
   }
 
@@ -652,7 +657,7 @@
     return `${hero('more', 'short')}
       <section class="intro"><p class="kicker">More</p><h1>Make it<em>yours</em></h1></section>
       ${orn()}
-      <p class="gh">Language</p><div class="group"><button class="item" data-lang-open><span>${esc(lang(LANG)[1])}<small>The app, and what the translator starts from</small></span><span class="go">Change ›</span></button></div>
+      <p class="gh">Language</p><div class="group"><button class="item" data-lang-open><span>${esc(lang(LANG)[1])}</span><span class="go">Change ›</span></button></div>
       <p class="gh">I am a</p><div class="group"><div class="body">${seg('data-profile', [['b', 'Brother'], ['s', 'Sister'], ['both', 'Show both']], S.profile)}</div></div>
       <p class="gh">Text size</p><div class="group"><div class="body">${seg('data-scale', SCALES, S.scale)}</div></div>
       <p class="gh">Options</p><div class="group">
@@ -662,12 +667,12 @@
       <p class="gh">On your phone</p><div class="group"><div class="body">${install}${offline}</div></div>
       <p class="gh">Also in the app</p><div class="group"><a class="item" href="#/help">Help and Arabic phrases</a><a class="item" href="#/card">My card</a><a class="item" href="#/requests">My dua list</a><a class="item" href="#/videos">How-to videos</a><a class="item" href="#/packing">Packing list${S.unlock.pack ? '' : ' (code)'}</a><a class="item" href="#/mistakes">Mistakes to avoid</a></div>
       ${orn()}
-      <section class="about rv"><div class="in"><div class="about-brand"><span class="medal">${logo(50)}</span><span class="wm">Rafaqah<small>Kits &amp; Gifts</small></span></div><h3>About Rafaqah</h3>
+      <section class="about rv"><div class="in"><div class="about-brand"><span class="medal">${logo(50)}</span><span class="wm">Rafaqah<small>Kits &amp; Gifts</small></span></div>
         <p>Rafaqah means companionship: a friend for the journey.</p>
-        <p>Umrah kits, planners and gifts: <a href="https://rafaqah.com" target="_blank" rel="noopener">rafaqah.com</a></p>
-        <p class="small" style="margin:0">Questions or corrections: <a href="mailto:hello@rafaqah.com">hello@rafaqah.com</a></p></div></section>
-      <p class="gh" style="margin-top:34px">Start fresh</p><div class="group"><div class="body"><p class="small muted">Clears your ticks, counts and packing list. Your card, dua list and settings stay.</p>
-        <button class="btn btn-block btn-danger" data-clear>Clear my progress</button></div></div>
+        <p class="small" style="margin:0"><a href="https://rafaqah.com" target="_blank" rel="noopener">rafaqah.com</a> · <a href="mailto:hello@rafaqah.com">hello@rafaqah.com</a></p></div></section>
+      <p class="gh" style="margin-top:44px">Start fresh</p><div class="group"><div class="body">
+        <button class="btn btn-block btn-danger" data-clear>Clear my progress</button>
+        ${moreBox('Clears your ticks, counts and packing list. Your card, dua list and settings stay.', 'dark', 'What does this clear?')}</div></div>
       ${signoff(`<p style="margin-top:8px">Version ${esc(C.version)}</p>`)}`;
   }
 
@@ -832,7 +837,11 @@
     const key = name + ':' + arg, same = key === current, y = window.scrollY;
     const hadFocus = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.count;
     stopAudio();
+    // a refresh of the same screen (a tick, a count) keeps open "More" boxes open, matched by their label
+    const label = d => d.querySelector('summary') ? d.querySelector('summary').textContent.trim() : '';
+    const wasOpen = same ? [...view.querySelectorAll('details[open]')].map(label) : [];
     view.innerHTML = html;
+    if (wasOpen.length) view.querySelectorAll('details').forEach(d => { const i = wasOpen.indexOf(label(d)); if (i > -1) { d.open = true; wasOpen.splice(i, 1); } });
     protect(view);
     current = key;
     justCounted = null;
@@ -928,7 +937,7 @@
     else if (d.staleOk) { S.staleOk[d.staleOk] = S[d.staleOk][S[d.staleOk].length - 1]; save(); render(); }
     else if (d.profile) { S.profile = d.profile; save(); render(); }
     else if (d.scale) { S.scale = Number(d.scale); applyScale(); save(); render(); }
-    else if (d.city) { S.city = d.city; save(); const el = view.querySelector('[data-pt]'); if (el) { el.innerHTML = ptInner(); protect(el); } }
+    else if (d.city) { S.city = d.city; save(); paintPt(true); }
     else if (d.stageDone) {
       const id = d.stageDone; S.stages[id] = !S.stages[id]; save();
       if (S.stages[id]) { const nx = C.stages[C.stages.indexOf(stageById(id)) + 1]; toast('Step done. Alhamdulillah.'); location.hash = nx ? '#/step/' + nx.id : '#/'; }

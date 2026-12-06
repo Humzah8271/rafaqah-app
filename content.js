@@ -3,9 +3,10 @@
    and the live site's checked Arabic (Theme v2\locales\en.default.json).
    Quran verses: Arabic + English meaning + reference only. Never add transliteration to a verse.
    Quran Arabic was copied from quran.com (imlaei script) and matched letter for letter on 18 Nov 2026.
-   who: "b" = brothers only, "s" = sisters only, missing = everyone. */
+   who: "b" = brothers only, "s" = sisters only, missing = everyone.
+   more: longer explanation, shown behind a "More" tap. duaMore: an optional dua, shown behind "Show the dua". */
 window.RQ = {
-  version: "2.0 (1 Dec 2026)",
+  version: "2.1 (6 Dec 2026)",
   disclaimer: "Where scholars differ, follow your own scholar or group leader.",
 
   reminder: { ar: "وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ", en: "And complete the Hajj and Umrah for Allah.", ref: "Quran · Al-Baqarah 2:196" },
@@ -18,7 +19,7 @@ window.RQ = {
       note: "The intention is in your heart. No long “intention prayer” is needed."
     },
     condition: {
-      title: "The condition (only if you may not finish)", when: "When entering ihram, only if you reasonably fear illness or another obstacle",
+      title: "The condition (only if you may not finish)", when: "When entering ihram, only if needed",
       ar: "فَإِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي", tr: "Fa in ḥabasanī ḥābisun fa maḥillī ḥaythu ḥabastanī",
       en: "If anything stops me, I leave ihram where You stop me.",
       note: "Only if you fear you can’t finish. If you are then stopped, you leave ihram where you are, with no penalty."
@@ -68,7 +69,8 @@ window.RQ = {
       en: "I begin with what Allah began with."
     },
     safaDhikr: {
-      title: "On Safa and Marwah", when: "Facing the Kaaba, hands raised in dua (not as for prayer). Three times, with your own dua between each",
+      title: "On Safa and Marwah", when: "On Safa and Marwah, 3 times, facing the Kaaba",
+      note: "Raise your hands in dua (not as for prayer). Make your own dua between each time.",
       ar: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
       tr: "Allāhu akbar ×3. Lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shayʾin qadīr. Lā ilāha illallāhu waḥdah, anjaza waʿdah, wa naṣara ʿabdah, wa hazamal-aḥzāba waḥdah",
       en: "Allah is the Greatest (×3). There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He has power over all things. There is no god but Allah alone. He fulfilled His promise, gave victory to His servant, and alone defeated the confederates."
@@ -124,7 +126,7 @@ window.RQ = {
         { h: "The day you leave", todo: true, items: [
           { t: "Trim your nails, remove unwanted hair and do ghusl." },
           { t: "Perfume your body, not the cloths, before ihram. None once in ihram.", who: "b" },
-          { t: "Wear the ihram cloths at home or the airport. You enter ihram later, with the intention.", who: "b" },
+          { t: "Wear the ihram cloths at home or the airport.", who: "b", more: "Putting them on is not entering ihram. You enter ihram later, with the intention." },
           { t: "Flying over the miqat? Keep your ihram in your hand luggage." },
           { t: "As you set off, say:", dua: "travel" }
         ]}
@@ -135,17 +137,17 @@ window.RQ = {
       intro: "Be in ihram before you cross the miqat.",
       sections: [
         { h: "What to wear", items: [
-          { t: "Two plain white sheets: one round the waist, one over the shoulders. Nothing tailored to the body, like shirts or trousers.", who: "b", more: "Hems, sewn labels and belts are fine." },
+          { t: "Two plain white sheets. Nothing tailored, like shirts or trousers.", who: "b", more: "One round the waist, one over the shoulders. Hems, sewn labels and belts are fine." },
           { t: "Sandals that show the ankle bone. Keep your head uncovered.", who: "b" },
           { t: "Loose, modest clothes in any colour. No niqab or gloves.", who: "s", more: "You may let your outer covering hang over your face in front of non-mahram men; in the view followed here it may touch your face." }
         ]},
         { h: "Where is my miqat?", items: [
-          { t: "Flying from the UK to Jeddah: enter ihram in the air, before the miqat. Ask the crew when. Don’t wait for Jeddah.", more: "A typical direct UK route passes in line with al-Juhfah, near Rabigh, but the actual route decides this." },
+          { t: "Flying to Jeddah: enter ihram on the plane, before the miqat. Don’t wait for Jeddah.", more: "Ask the crew when. A typical direct UK route passes in line with al-Juhfah, near Rabigh, but the actual route decides this." },
           { t: "Going to Madinah first: your miqat is Dhul Hulayfah (Abyar Ali)." }
         ]},
         { h: "Entering ihram", steps: true, items: [
           { t: "At the miqat, intend Umrah in your heart and say:", dua: "intention" },
-          { t: "Afraid you may not finish, for example through illness? Add:", dua: "condition" },
+          { t: "Afraid you may not finish? You can add a condition.", dua: "condition", duaMore: true },
           { t: "Say the talbiyah often until tawaf begins.", dua: "talbiyah" }
         ]},
         { h: "Not allowed in ihram", warn: true, items: [
@@ -175,7 +177,7 @@ window.RQ = {
           { t: "Take a bag for your shoes." },
           { t: "Make wudu.", more: "Most scholars make wudu a condition of tawaf. Hanafis call it wajib; a few scholars don’t require it." },
           { t: "Enter with your right foot and say:", dua: "enterMosque" },
-          { t: "When you first see the Kaaba, make any dua you like." },
+          { t: "When you first see the Kaaba, make any dua." },
           { t: "Stop the talbiyah when tawaf begins." }
         ]}
       ]
@@ -188,13 +190,13 @@ window.RQ = {
           { t: "Uncover your right shoulder (idtiba’) for this tawaf only.", who: "b", more: "Put the middle of the top sheet under your right arm, with both ends over your left shoulder. Cover it again afterwards, including for prayer." }
         ]},
         { h: "Where to start", steps: true, items: [
-          { t: "Start at the Black Stone corner: brown line on the floor, green light on the wall." },
+          { t: "Start at the Black Stone corner.", more: "Look for the green light on the wall and the brown line on the floor." },
           { t: "Face the Stone. Touch or kiss it if easy; if not, raise your right hand and say:", dua: "blackStone" },
           { t: "Never push anyone to reach it." }
         ]},
         { h: "Walking the circuits", steps: true, items: [
           { t: "Walk anticlockwise, the Kaaba on your left." },
-          { t: "First 3 circuits: raml (brisk, short steps) if the crowd allows.", who: "b" },
+          { t: "First 3 circuits: walk briskly (raml).", who: "b", more: "Short, quick steps, only if the crowd allows." },
           { t: "Stay outside the curved wall (al-Hijr), or the circuit won’t count." },
           { t: "Yemeni corner: touch it if easy. Don’t kiss it or wave at it." },
           { t: "Between the Yemeni corner and the Black Stone:", dua: "yemeni" },
@@ -206,9 +208,9 @@ window.RQ = {
         ]},
         { h: "After the 7 circuits", steps: true, items: [
           { t: "Cover your right shoulder.", who: "b" },
-          { t: "Pray 2 rak’ahs behind Maqam Ibrahim if there is room, or anywhere in the mosque.", dua: "maqam" },
+          { t: "Pray 2 rak’ahs behind Maqam Ibrahim, or anywhere in the mosque.", dua: "maqam" },
           { t: "Drink Zamzam and make dua." },
-          { t: "Touch the Black Stone again if it is easy (optional), then go to sa’ee." }
+          { t: "Then go to sa’ee.", more: "You may touch the Black Stone again first, if it is easy (optional)." }
         ]}
       ]
     },
@@ -219,13 +221,13 @@ window.RQ = {
         { h: "At Safa", steps: true, items: [
           { t: "Climb Safa and recite:", dua: "safaVerse" },
           { t: "Then say:", dua: "abdau" },
-          { t: "Face the Kaaba, raise your hands and say this 3 times, with your own dua in between:", dua: "safaDhikr" }
+          { t: "Face the Kaaba, raise your hands and say this 3 times:", dua: "safaDhikr" }
         ]},
         { h: "Walking", steps: true, items: [
           { t: "Safa to Marwah is 1. Back to Safa is 2. You finish at Marwah on 7." },
           { t: "Jog lightly between the green lights.", who: "b" },
           { t: "Walk normally between the green lights.", who: "s" },
-          { t: "Make any dua. One that some say:", dua: "ibnMasud" },
+          { t: "Make any dua. There is one that some say.", dua: "ibnMasud", duaMore: true },
           { t: "At Marwah, repeat what you said at Safa, without the verse." }
         ]},
         { h: "Good to know", more: true, items: [
@@ -240,7 +242,7 @@ window.RQ = {
       sections: [
         { h: "How much", items: [
           { t: "Shave your head (best), or shorten the hair all over it.", who: "b", more: "Hanafi minimum: a fingertip’s length from at least a quarter of the head." },
-          { t: "Cut about a fingertip’s length (1–2 cm) from the ends of all your hair, out of sight of non-mahram men.", who: "s", more: "Layered hair: take some from each layer." },
+          { t: "Cut a fingertip’s length (1–2 cm) from the ends of all your hair.", who: "s", more: "Do it out of sight of non-mahram men. Layered hair: take some from each layer." },
           { t: "Barbers are near Marwah. Ask for a new blade.", who: "b" }
         ]},
         { h: "Your Umrah is complete. Alhamdulillah.", done: true, items: [

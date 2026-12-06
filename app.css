@@ -754,3 +754,71 @@ body.ptr-open .tabs,body.ptr-open .bar,body.ptr-open .inst-bar{visibility:hidden
 @keyframes ptrbounce{50%{transform:translateY(10px)}}
 @keyframes ptrbounceup{0%,100%{transform:rotate(180deg)}50%{transform:rotate(180deg) translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.ptr-arrow{animation:none}}
+
+/* ===== v2.1, 6 Dec 2026: short and sweet. Less on each screen, more room, bigger taps, longer text behind "More" ===== */
+/* more breathing room */
+.lede{margin-top:20px}
+.orn{margin:64px var(--gutter)}
+.page .orn{margin:56px 0}
+.sec+.sec{margin-top:64px}
+.sec-h{margin:0 0 28px}
+.list>li{padding-bottom:26px;margin-bottom:26px}
+.page{padding-top:52px;padding-bottom:60px}
+.intro .actions{margin-top:30px}
+
+/* "More" boxes: closed to start with, easy to tap */
+details.inline{margin-top:14px}
+details.inline>summary{min-height:44px;padding:0 18px;font-size:.8rem;letter-spacing:.02em}
+details.inline>summary:focus-visible,details.more-sec>summary:focus-visible,details.pt-more>summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:999px}
+details.inline.note>p{margin-top:14px;font-size:.88rem}
+.dua details.inline{margin-top:16px}
+.dua-solo details.inline>summary,details.inline.dark>summary{color:var(--gold-hi);border-color:var(--hair-strong)}
+.dua-solo details.inline>p,details.inline.dark>p{color:var(--text-soft)}
+details.inline.dark{margin-top:16px;text-align:center}
+details.more-sec.tips{margin-top:32px}
+details.more-sec.tips>summary{min-height:56px;font-size:1.25rem}
+details.more-sec.tips .list{margin-top:6px}
+details.more-sec.tips .dua{margin-bottom:6px}
+.tip-p{margin:2px 0 0;color:var(--pg-soft);font-size:.95rem}
+
+/* prayer times: one line, the full list opens with a tap */
+.pt{padding:24px 22px 8px}
+.pt .kicker{margin:0}
+.pt-next{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:14px 0 6px;color:var(--text-soft)}
+.pt-next b{font:500 2.2rem/1 var(--display);color:var(--gold-hi);margin:0}
+.pt-at{font:700 1.1rem var(--body);color:var(--text)}
+.pt-at small{font-size:.62em;margin-left:1px}
+.pt-in{font-size:.88rem;color:var(--text-dim)}
+details.pt-more{border-top:1px solid var(--hair);margin-top:12px}
+details.pt-more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none;font:700 .8rem var(--body);color:var(--gold-hi)}
+details.pt-more>summary::-webkit-details-marker{display:none}
+details.pt-more>summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-3px);transition:transform .35s var(--ease)}
+details.pt-more[open]{padding-bottom:16px}
+.pt-more .pt-city{display:inline-flex;margin:4px 0 16px}
+.pt-more .pt-city button{min-height:40px;padding:0 16px}
+
+/* home: four big tiles instead of a long swipe */
+.duo.tiles{gap:16px}
+.duo.tiles a{aspect-ratio:1/1.12;border-color:var(--hair-strong)}
+.duo.tiles img{object-position:50% 65%}
+.duo.tiles .cap{position:absolute;left:16px;right:14px;bottom:16px}
+.duo.tiles b{position:static;display:block;font:500 1.4rem/1.1 var(--display)}
+.duo.tiles small{display:block;margin-top:5px;color:var(--text-soft);font-size:.76rem;line-height:1.35}
+
+/* duas: a short list in order; each opens on its own page */
+.dlist{list-style:none;margin:0;padding:0 var(--gutter)}
+.dlist a{display:flex;align-items:center;gap:16px;min-height:76px;padding:16px 2px;border-bottom:1px solid var(--hair);color:var(--text);text-decoration:none}
+.dlist li:first-child a{border-top:1px solid var(--hair)}
+.dlist .no{flex:none;width:26px;font:700 .74rem var(--body);letter-spacing:.14em;color:var(--gold)}
+.dlist .txt{flex:1;min-width:0}
+.dlist b{display:block;font:500 1.32rem/1.2 var(--display)}
+.dlist small{display:block;margin-top:4px;color:var(--text-dim);font-size:.82rem;line-height:1.5}
+.dlist .chev{flex:none;color:var(--gold);font-size:1.5rem;line-height:1}
+.dlist a:active{background:rgba(185,154,91,.08)}
+
+/* bigger tap targets */
+.chips button{min-height:44px}
+.group .item{min-height:58px}
+.path li+li{margin-top:18px}
+.duo.tiles a::after{background:linear-gradient(180deg,rgba(18,9,28,0) 30%,rgba(18,9,28,.55) 58%,rgba(18,9,28,.95) 100%)}
+details.pt-more[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
