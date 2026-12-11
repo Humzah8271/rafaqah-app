@@ -17,8 +17,66 @@
 <link rel="preload" href="fonts/rf-manrope-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rf-amiri-normal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
+<!-- iPhone startup pictures: shown the instant the app is tapped, instead of a white screen -->
+<link rel="apple-touch-startup-image" href="icons/splash/splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<style id="rf-intro-css">
+/* Opening animation (11 Dec 2026). Its first frame is exactly the iPhone startup picture (icons/splash), so the hand-over is invisible. */
+#rf-intro{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;--L:min(38vw,190px);
+  background:radial-gradient(120% 60% at 50% 0%,#2A1740 0%,transparent 60%),radial-gradient(90% 50% at 100% 100%,#24123A 0%,transparent 60%),radial-gradient(80% 45% at 0% 100%,rgba(95,70,3,.16) 0%,transparent 70%),#1A0D27}
+#rf-intro .glow{position:absolute;left:50%;top:50%;width:calc(var(--L)*3.4);height:calc(var(--L)*3.4);margin:calc(var(--L)*-1.7);border-radius:50%;background:radial-gradient(closest-side,rgba(120,86,150,.42),rgba(120,86,150,.12) 55%,transparent)}
+#rf-intro .pat{position:absolute;inset:-120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23B99A5B' stroke-width='1'%3E%3Crect x='38' y='38' width='44' height='44'/%3E%3Crect x='38' y='38' width='44' height='44' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 120px;opacity:.085;
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent calc(var(--L)*.95),#000 calc(var(--L)*1.9));mask:radial-gradient(circle at 50% 50%,transparent calc(var(--L)*.95),#000 calc(var(--L)*1.9))}
+#rf-intro i{position:absolute;width:2px;height:2px;border-radius:50%;background:#F3DFB0;opacity:.45;box-shadow:0 0 6px rgba(243,223,176,.8)}
+#rf-intro .rings,#rf-intro .mark{position:absolute;left:50%;top:50%}
+#rf-intro .rings{width:calc(var(--L)*1.5);height:calc(var(--L)*1.5);margin:calc(var(--L)*-.75)}
+#rf-intro .mark{width:var(--L);height:var(--L);margin:calc(var(--L)*-.5);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+#rf-intro svg{display:block;width:100%;height:100%;overflow:visible}
+#rf-intro .ra,#rf-intro .rb,#rf-intro .fr,#rf-intro .r{transform-box:fill-box;transform-origin:50% 50%}
+#rf-intro.go .pat{animation:rfDrift 12s linear infinite}
+#rf-intro.go i{animation:rfTw var(--d) ease-in-out var(--dl) infinite}
+#rf-intro.go .glow{animation:rfGlow 1.6s ease-in-out .1s both}
+#rf-intro.go .fr{animation:rfTwist 1.15s cubic-bezier(.65,0,.35,1) .15s both}
+#rf-intro.go .r{animation:rfPulse 1.15s ease-in-out .15s both}
+#rf-intro.go .ra{animation:rfSpin 1.8s cubic-bezier(.2,.7,.2,1) .1s both}
+#rf-intro.go .rb{animation:rfSpinB 1.8s cubic-bezier(.2,.7,.2,1) .1s both}
+#rf-intro.out{opacity:0;transition:opacity .5s ease}
+#rf-intro.out .mark,#rf-intro.out .rings{transform:scale(1.12);transition:transform .5s cubic-bezier(.4,0,.6,1)}
+@keyframes rfDrift{to{transform:translate(120px,-120px)}}
+@keyframes rfTw{0%,100%{opacity:.15}50%{opacity:.85}}
+@keyframes rfGlow{50%{opacity:1;transform:scale(1.12)}0%,100%{opacity:.85;transform:scale(1)}}
+@keyframes rfTwist{to{transform:rotate(90deg)}}
+@keyframes rfPulse{50%{transform:scale(1.06)}}
+@keyframes rfSpin{to{transform:rotate(45deg)}}
+@keyframes rfSpinB{to{transform:rotate(-45deg)}}
+@media (prefers-reduced-motion:reduce){#rf-intro *{animation:none!important}}
+</style>
 </head>
 <body>
+<div id="rf-intro" aria-hidden="true"><div class="glow"></div><div class="pat"></div><i style="left:8%;top:12%;--d:4.2s;--dl:-0s"></i><i style="left:22%;top:7%;--d:5.1s;--dl:-1.2s"></i><i style="left:41%;top:15%;--d:3.8s;--dl:-0.6s"></i><i style="left:63%;top:6%;--d:4.6s;--dl:-2.1s"></i><i style="left:81%;top:11%;--d:5.5s;--dl:-0.3s"></i><i style="left:93%;top:22%;--d:4.0s;--dl:-1.7s"></i><i style="left:12%;top:31%;--d:5.8s;--dl:-2.6s"></i><i style="left:88%;top:38%;--d:4.4s;--dl:-0.9s"></i><i style="left:6%;top:55%;--d:4.9s;--dl:-1.4s"></i><i style="left:95%;top:61%;--d:3.9s;--dl:-2.3s"></i><i style="left:17%;top:74%;--d:5.3s;--dl:-0.2s"></i><i style="left:79%;top:79%;--d:4.7s;--dl:-1.1s"></i><i style="left:35%;top:88%;--d:4.1s;--dl:-2.8s"></i><i style="left:58%;top:93%;--d:5.6s;--dl:-0.7s"></i><i style="left:90%;top:90%;--d:4.3s;--dl:-1.9s"></i><i style="left:27%;top:46%;--d:6.0s;--dl:-3.1s"></i><i style="left:72%;top:27%;--d:5.0s;--dl:-2.5s"></i>
+<div class="rings"><svg viewBox="-75 -75 150 150"><g fill="none" stroke="#B99A5B" stroke-width="1" vector-effect="non-scaling-stroke"><g class="ra" stroke-opacity=".24"><rect x="-40.59" y="-40.59" width="81.18" height="81.18"/><rect x="-40.59" y="-40.59" width="81.18" height="81.18" transform="rotate(45)"/></g><g class="rb" stroke-opacity=".12"><rect x="-47.38" y="-47.38" width="94.75" height="94.75"/><rect x="-47.38" y="-47.38" width="94.75" height="94.75" transform="rotate(45)"/></g><circle r="50.4" stroke-opacity=".14"/></g></svg></div>
+<div class="mark"><svg viewBox="0 0 512 512"><g class="fr" fill="none" stroke="#B99A5B" stroke-width="7.585"><rect x="111.04" y="111.04" width="289.91" height="289.91"/><path d="M256 51L461 256L256 461L51 256Z"/><circle cx="256" cy="256" r="144.96"/></g><g class="r" fill="#F7F2E9"><path d="M1480 0H1098Q971 199 868.5 344.0Q766 489 646 643H501V193Q501 158 512.0 131.5Q523 105 559 91Q577 84 622.0 78.0Q667 72 698 71V0H98V71Q122 73 167.5 78.0Q213 83 231 91Q261 104 274.5 129.0Q288 154 288 193V1219Q288 1254 278.0 1281.0Q268 1308 231 1322Q206 1331 166.0 1338.5Q126 1346 98 1348V1419H753Q843 1419 922.0 1400.5Q1001 1382 1065 1341Q1127 1301 1164.0 1236.5Q1201 1172 1201 1081Q1201 999 1176.0 936.0Q1151 873 1102 827Q1057 784 994.0 752.5Q931 721 855 699Q960 560 1029.5 465.0Q1099 370 1200 234Q1244 174 1279.5 145.5Q1315 117 1350 99Q1376 86 1415.0 79.0Q1454 72 1480 71ZM954 1058Q954 1187 880.0 1262.5Q806 1338 671 1338H501V729H632Q770 729 862.0 817.5Q954 906 954 1058Z" transform="translate(182.4432373046875 325.7) scale(0.098095703125 -0.098095703125)"/></g></svg></div>
+</div>
+<script>
+/* Opening animation: plays once each time the app is opened, then fades into the app as soon as it has loaded (never longer than 4 s). */
+(function(){var el=document.getElementById('rf-intro');if(!el)return;
+try{if(sessionStorage.getItem('rf-intro')){el.remove();return}sessionStorage.setItem('rf-intro','1')}catch(e){}
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t0=Date.now(),min=calm?400:1450,gone=false;
+requestAnimationFrame(function(){el.classList.add('go')});
+function out(){if(gone)return;gone=true;setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove()},560)},Math.max(0,min-(Date.now()-t0)))}
+if(document.readyState==='complete')out();else addEventListener('load',out);setTimeout(out,4000);})();
+</script>
 <a class="skip-link" href="#" onclick="event.preventDefault();document.getElementById('view').focus()">Skip to content</a>
 <div class="sky" aria-hidden="true"></div>
 <header class="bar"><div class="bar-in">

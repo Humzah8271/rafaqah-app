@@ -1,6 +1,6 @@
 /* Rafaqah app: saves every file on the phone so it opens without a signal.
    When you change any file, raise the number in CACHE (v1 -> v2) so phones pick up the new version. */
-const CACHE = 'rafaqah-app-v14';
+const CACHE = 'rafaqah-app-v15';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'content.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
