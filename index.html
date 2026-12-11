@@ -17,7 +17,10 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/rf-manrope-normal-300-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rf-amiri-normal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css">
+<!-- In the home-screen app the opening animation covers everything, so the page does not wait for app.css before drawing: the iPhone gets a purple frame straight away instead of fading its startup picture to white. In a normal browser tab it loads as usual. -->
+<script>(function(){var m=window.matchMedia,a=(m&&(m('(display-mode: standalone)').matches||m('(display-mode: fullscreen)').matches))||navigator.standalone===true;
+if(a){var l=document.createElement('link');l.rel='stylesheet';l.href='app.css';l.media='print';l.onload=function(){l.media='all'};document.head.appendChild(l)}else document.write('<link rel="stylesheet" href="app.css">')})()</script>
+<noscript><link rel="stylesheet" href="app.css"></noscript>
 <!-- iPhone startup pictures: shown the instant the app is tapped, instead of a white screen -->
 <link rel="apple-touch-startup-image" href="icons/splash/splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="icons/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
@@ -114,7 +117,7 @@ if(document.readyState==='complete')out();else addEventListener('load',out);setT
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"><div class="sheet-in" id="sheetIn"></div></div>
 <div id="rf-gt" hidden></div>
 
-<script src="content.js"></script>
-<script src="app.js"></script>
+<script src="content.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
