@@ -2,11 +2,12 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<style>html{background:#1A0D27}</style><!-- first thing the phone paints is night purple, never white -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rafaqah · Umrah companion</title>
 <meta name="description" content="Your companion for Umrah: every step in order, the duas in Arabic and English, and a counter for tawaf and sa’ee. Works without a signal.">
 <meta name="theme-color" content="#1A0D27">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rafaqah">
@@ -71,6 +72,11 @@
 <script>
 /* Opening animation: plays once each time the app is opened, then fades into the app as soon as it has loaded (never longer than 4 s). */
 (function(){var el=document.getElementById('rf-intro');if(!el)return;
+/* Only in the home-screen app, never in a normal browser tab (Humzah, 11 Dec 2026). */
+var app=(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true;
+if(!app){el.remove();return}
+/* iPhone home-screen apps report a screen shorter than the real one, which put the logo higher than in the startup picture. Use the full screen height so the logo lines up exactly. */
+var sh=screen.height,sw=screen.width;if(sh>sw&&sh>=innerHeight){el.style.bottom='auto';el.style.height=sh+'px'}
 try{if(sessionStorage.getItem('rf-intro')){el.remove();return}sessionStorage.setItem('rf-intro','1')}catch(e){}
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t0=Date.now(),min=calm?400:1450,gone=false;
 requestAnimationFrame(function(){el.classList.add('go')});
