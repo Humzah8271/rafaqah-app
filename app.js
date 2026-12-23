@@ -16,6 +16,7 @@
      "Unlock codes (private).txt" and in the email for the matching product on rafaqah.com. */
   const UNLOCKS = { pack: ['472fa82d52d3c7f66d54da177e160344dfb34f072232568eb51d27c17e45c50e'] };
   const SHOP_PACK = 'https://rafaqah.com/products/umrah-packing-checklist';
+  const SHOP_KITS = 'https://rafaqah.com/pages/kits', APP_URL = 'https://app.rafaqah.com/';
   const view = document.getElementById('view');
   const LOGO = document.querySelector('.brand .logo-mark').outerHTML;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -646,6 +647,13 @@
     document.body.appendChild(el); protect(el);
   }
 
+  /* Send the app to a friend: the phone's own share menu, or copy the link where there isn't one. */
+  async function shareApp() {
+    const text = 'A free app for Umrah: every step in order, the duas, and a counter for tawaf and sa’ee. It works without a signal.';
+    if (navigator.share) { try { await navigator.share({ title: 'Rafaqah: Umrah companion', text, url: APP_URL }); } catch (e) { /* they closed the menu */ } return; }
+    try { await navigator.clipboard.writeText(APP_URL); toast('Link copied: app.rafaqah.com'); } catch (e) { toast('Share this link: app.rafaqah.com'); }
+  }
+
   function more() {
     const seg = (attr, o, cur) => `<div class="seg-ctl" role="group">${o.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join('')}</div>`;
     const install = standalone ? '<p style="margin:0">Rafaqah is on your home screen. ✓</p>'
@@ -666,6 +674,7 @@
       </div>
       <p class="gh">On your phone</p><div class="group"><div class="body">${install}${offline}</div></div>
       <p class="gh">Also in the app</p><div class="group"><a class="item" href="#/help">Help and Arabic phrases</a><a class="item" href="#/card">My card</a><a class="item" href="#/requests">My dua list</a><a class="item" href="#/videos">How-to videos</a><a class="item" href="#/packing">Packing list${S.unlock.pack ? '' : ' (code)'}</a><a class="item" href="#/mistakes">Mistakes to avoid</a></div>
+      <p class="gh">From Rafaqah</p><div class="group"><button class="item" data-share><span>Send this app to someone<small>Free, for anyone going for Umrah.</small></span><span class="go">Share ›</span></button><a class="item" href="${SHOP_KITS}" target="_blank" rel="noopener"><span>Umrah kits, packed for you<small>Opens rafaqah.com.</small></span></a></div>
       ${orn()}
       <section class="about rv"><div class="in"><div class="about-brand"><span class="medal">${logo(50)}</span><span class="wm">Rafaqah<small>Kits &amp; Gifts</small></span></div>
         <p>Rafaqah means companionship: a friend for the journey.</p>
@@ -961,6 +970,7 @@
     else if (d.instOs) { instOS = d.instOs; render(); }
     else if ('a2hs' in d) addToHome();
     else if ('langOpen' in d) langSheet();
+    else if ('share' in d) shareApp();
   });
   view.addEventListener('change', e => {
     const t = e.target, d = t.dataset;

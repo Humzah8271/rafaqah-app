@@ -654,7 +654,7 @@ html.rf-rtl #view :is(h1,h2,h3,p,li,small,b):not(.ar):not(.tr):not(.ph-ar):not(.
 .inst-tick svg{width:32px;height:32px}
 .inst-done h2{margin:14px 0 6px}
 .inst-qr{display:block;width:180px;height:180px;margin:6px auto 0;border-radius:14px}
-.inst-bar{position:fixed;left:50%;bottom:calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 24px);padding:4px 4px 4px 14px;border-radius:999px;background:linear-gradient(135deg,#EEDAA9,#B99A5B);box-shadow:0 14px 30px -12px rgba(0,0,0,.7);animation:rise .6s var(--ease) both}
+.inst-bar{position:fixed;left:12px;right:12px;margin:0 auto;width:max-content;bottom:calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 24px);padding:4px 4px 4px 14px;border-radius:999px;background:linear-gradient(135deg,#EEDAA9,#B99A5B);box-shadow:0 14px 30px -12px rgba(0,0,0,.7);animation:rise .6s var(--ease) both}
 .inst-bar[hidden]{display:none}
 .inst-bar a{display:flex;align-items:center;gap:8px;color:#24122F;text-decoration:none;font:800 .8rem var(--body);white-space:nowrap}
 .inst-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}

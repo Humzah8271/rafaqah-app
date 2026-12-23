@@ -6,7 +6,7 @@
    who: "b" = brothers only, "s" = sisters only, missing = everyone.
    more: longer explanation, shown behind a "More" tap. duaMore: an optional dua, shown behind "Show the dua". */
 window.RQ = {
-  version: "2.1 (6 Dec 2026)",
+  version: "2.2 (Dec 2026)",
   disclaimer: "Where scholars differ, follow your own scholar or group leader.",
 
   reminder: { ar: "وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ", en: "And complete the Hajj and Umrah for Allah.", ref: "Quran · Al-Baqarah 2:196" },
